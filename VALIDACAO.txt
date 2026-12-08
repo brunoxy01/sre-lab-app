@@ -1,0 +1,37 @@
+SRE LAB — verificação do preview local (02/12/2026)
+
+Implementado
+- Marca s/ verde padronizada na home, login, portal, checkout e laboratório.
+- Seletor de módulo com ícones, bordas, animação, teclado e fechamento por Escape/clique externo.
+- Linux: 20 etapas. Docker: 14, incluindo Git e e-commerce. OpenTelemetry: 32. SRE: 8.
+- Editor YAML com parser js-yaml 5.5.0 local, indicação de linha, convenção de indentação e validação educativa de componentes/pipelines.
+- Oito modelos: debug, hostmetrics, filelog, Dynatrace, Grafana, Prometheus, separação e fan-out.
+- Roteamento simulado calculado a partir da configuração editada. Alterações interrompem a simulação até validar e iniciar novamente.
+- Loja incorporada com carrinho, compra fictícia, falha injetável, trace_id correlacionado nos logs, status HTTP e contadores.
+- Questionário final cobre todas as etapas; nota de 0 a 100, critério proposto de 80%, revisão dos assuntos errados.
+- Cards da home: verde, azul, laranja e roxo. Avatares nos depoimentos fictícios identificados como exemplos.
+
+Verificado
+- Sintaxe de todos os JavaScripts e referências locais de HTML.
+- Modelos YAML, alteração efetiva de destinos, duplicação, erros de sintaxe/indentação/referência e incompatibilidade entre sinal e exporter.
+- Linux virtual: navegação, criação de arquivos, permissões, serviço, logs, variáveis e persistência.
+- Navegador: seletor entre módulos, editor com erro em vermelho, bloqueio de execução inválida, separação e fan-out, pagamento normal e com falha, correlação de trace/log, guias e imagens oficiais Grafana.
+- Questionário SRE: 8 perguntas, 7 corretas = 88/100, assunto incorreto apresentado para revisão.
+- Layouts de celular 390 px e tablet 768 px sem transbordamento horizontal nos novos fluxos.
+- Login ilustrativo, nome do perfil, portal e badges bloqueadas.
+
+Limites importantes
+- Collector, containers, Linux e telemetria são simulações educativas. Nenhum processo de laboratório ou backend externo é provisionado.
+- O validador não implementa todo o schema de todas as distribuições/versões do Collector. A execução real deverá validar com o binário escolhido.
+- Cadastro, e-mail de confirmação e tokens reais ficam nos sites dos fornecedores. Não armazenamos tokens no editor.
+- Guias incluem links oficiais, diagramas didáticos e duas imagens oficiais da configuração Grafana. Não há prints de contas privadas Dynatrace.
+- Certificação pública verificável, emissão de badges, autenticação e pontuação confiável exigem backend.
+- Depoimentos são fictícios e estão explicitamente identificados como exemplos.
+
+Referências incorporadas aos guias
+https://opentelemetry.io/docs/collector/configuration/
+https://opentelemetry.io/docs/languages/
+https://docs.dynatrace.com/docs/ingest-from/opentelemetry/otlp-api
+https://docs.dynatrace.com/docs/manage/identity-access-management/access-tokens-and-oauth-clients/platform-tokens
+https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/
+https://prometheus.io/docs/guides/opentelemetry/

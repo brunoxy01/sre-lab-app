@@ -1,0 +1,1 @@
+{"name":"sre-lab-preview","private":true,"scripts":{"dev":"node server.mjs"},"type":"module","dependencies":{"js-yaml":"5.5.0"}}

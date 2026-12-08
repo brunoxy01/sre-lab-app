@@ -1,0 +1,20 @@
+SRE Lab — decisões de produto registradas em 02/12/2026
+
+1. Manter o Playground / Checkout explicitamente identificado com “| OpenTelemetry”. Esse exemplo de e-commerce e falha de pagamento pertence ao módulo OpenTelemetry.
+2. Linux, Docker e SRE possuem demonstrações próprias, pré-programadas, selecionáveis no laboratório e acessíveis pelo card de cada curso e pelo portal.
+3. A topologia usa símbolos de marcas da coleção Simple Icons em SVG, recoloridos para a paleta verde do site. Arquivos locais em assets/. Referência: https://simpleicons.org/ e https://github.com/simple-icons/simple-icons. As marcas pertencem aos respectivos titulares; não representam parceria ou certificação oficial.
+4. O terminal alterna mensagens motivacionais. Não exibir a instrução “passe o cursor, conecte as possibilidades”.
+5. Certificações e badges são próprias do SRE Lab. Explorar uma demonstração não emite uma credencial.
+6. Portal do aluno em portal.html. O checkout demo grava plano e data no localStorage; o portal mostra essa assinatura ilustrativa. Demonstrações concluídas são contadas separadamente de cursos e certificados.
+7. Nenhum login, cobrança, máquina cloud ou credencial real é criado. Estado local por navegador, sem sincronização ou segurança de conta. Autenticação e autorização reais continuam pendentes para uma versão de produção.
+
+8. Portal orientado à área prática, sem contador ou etiquetas de demonstrações exploradas. Uma badge por módulo: Linux Foundations, Container Essentials, OpenTelemetry Practitioner e Reliability Foundations. SRE usa ícone próprio de escudo e sinal. Badges não são concedidas por assistir animações.
+9. O módulo OpenTelemetry destaca a Formação OpenTelemetry na Udemy com botão roxo e link https://www.udemy.com/course/formacao-opentelemetry .
+
+Login ilustrativo em login.html, sem transmissão ou persistência de credenciais. Portal direciona a laboratorio.html com prévias guiadas: Linux 10 etapas, Docker, OpenTelemetry e SRE 8 etapas cada. Progresso local separado de emissão de badges. Carrossel home: Linux 1 estrela, Docker 2, OpenTelemetry 3, Reliability 4; setas, indicadores, pausa e gesto lateral.
+
+Portal: Comece por aqui com 4 passos livres, páginas internas para módulos e conquistas, retomada por módulo. Terminal guiado simulado aceita comandos de cada etapa e explica cada ação; nenhuma execução no host. Conquistas não emitidas ficam ofuscadas com cadeado. Compartilhamento verificável e emissão dependem de validação no backend. Badges compactas e rotação automática a cada 4 segundos (respeita preferência por movimento reduzido). Docker Compose com conexões animadas para MyApp, API/logs e database.
+
+Badges home sem setas, indicadores ou botões visíveis: troca automática a cada quatro segundos. Terminal Linux virtual com filesystem local por perfil. Linux 20 etapas, Docker 10, OpenTelemetry 8, SRE 8. Conceitos associados a ações práticas. Avaliação final com 5 perguntas e critério proposto 80%, sem emitir credencial real. Depoimentos da home são exemplos explicitamente identificados como fictícios.
+
+02/12/2026: marca s/ verde unificada em todas as páginas. Seletor customizado e animado, com correção da corrida de foco que impedia algumas trocas. OpenTelemetry ampliado para 32 etapas, Docker para 14 incluindo Git e loja. Editor YAML usa parser local e roteamento baseado na configuração editada. Guias limitados a Dynatrace/Grafana/Prometheus, com links oficiais e imagens oficiais de configuração Grafana. Questionário final cobre todas as etapas e mostra revisão dos erros. Depoimentos continuam identificados como fictícios, agora com nomes e avatares.

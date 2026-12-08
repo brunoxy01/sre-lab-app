@@ -1,0 +1,22 @@
+SRE LAB — PROTÓTIPO LOCAL
+
+Abra um terminal nesta pasta e execute:
+  npm run dev
+
+Acesse http://localhost:3000
+Requer Node.js. Não precisa instalar dependências.
+Para encerrar o servidor no terminal, use Ctrl+C.
+Atualize a página após editar os arquivos.
+
+Inclui página inicial responsiva, textos digitados, topologia que reage ao cursor, cards com ilustrações animadas, detalhes de cursos, portal demonstrativo, badge própria e playground com sequência animada de requisições, traces e logs. Respeita a preferência de movimento reduzido do sistema.
+
+Checkout de demonstração: http://localhost:3000/checkout.html
+Portal do aluno: http://localhost:3000/portal.html
+Depois da confirmação do checkout demo, use “Entrar no meu portal demo”. O plano simulado e as demonstrações exploradas ficam salvos no navegador. Não há criação de conta real. Consulte DECISOES.txt para as decisões de produto preservadas.
+Planos, preços e franquias são ilustrativos. Pix e cartão são simulados, sem coletar dados bancários ou gerar cobranças. A seleção de plano atualiza o resumo e a confirmação.
+
+Verificado no navegador em larguras de 390, 768, 1024 e 1440 px. Filtros de trilhas e indicador de progresso do scroll foram removidos.
+
+Não inclui autenticação, cobrança, provisionamento de máquinas, progresso persistente ou emissão real de certificados. Nenhuma infraestrutura cloud é criada. As fontes são carregadas do Google Fonts, com fallback local.
+
+Atualização: consulte VALIDACAO.txt para funções verificadas e limites. Parser YAML local em assets/vendor; npm install restaura a dependência usada para atualizar esse arquivo. O preview continua executando com npm run dev, sem build. Cadastros e tokens externos não são tratados pelo frontend.
