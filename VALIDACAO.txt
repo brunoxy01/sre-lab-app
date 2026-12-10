@@ -35,3 +35,22 @@ https://docs.dynatrace.com/docs/ingest-from/opentelemetry/otlp-api
 https://docs.dynatrace.com/docs/manage/identity-access-management/access-tokens-and-oauth-clients/platform-tokens
 https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/
 https://prometheus.io/docs/guides/opentelemetry/
+
+
+REVISÃO 10/12/2026 — CAFETERIA E LINUX
+- Bean & Byte: 8 cafés, filtros, moagem, sacola, checkout dedicado, frete calculado e falha de pagamento.
+- API Node.js: testes de totais (ignorando preço enviado pelo cliente), frete, entradas inválidas, HTTP 201/503, saúde, métricas e bloqueio de arquivos não públicos.
+- Preview no navegador: filtro frutados, adicionar café, falha com sacola preservada e recuperação com confirmação.
+- Layout: celular 390px e tablet 768px sem overflow horizontal; Linux/Docker em 390px sem overflow.
+- Linux: comando incorreto sem partículas, comando correto com 36 partículas, terminal vermelho/amarelo/verde.
+- Currículos: Linux 20, Docker 17, OTel 32, SRE 8; questões validadas. Modelos YAML e roteamento mantidos.
+- Compose validado com docker compose config --quiet. Docker Engine indisponível (Docker Desktop desligado): build/runtime de container e criação real de Codespaces não executados.
+- Configuração Codespaces local; requer publicar os arquivos no repositório para o botão criar este ambiente atualizado. Nenhum Codespace criado ou cobrado.
+
+
+COMPLEMENTO — JORNADA DOCKER, APT E ESPAÇAMENTO
+- Docker: apresentação da cafeteria, fundamentos com referências oficiais, iniciar/retomar Codespaces, comandos copiáveis e confirmação por declaração antes do questionário.
+- apt update: saída progressiva de índices, progresso 100%, explicação correta e liberação da questão após terminar. Troca de etapa cancela a animação sem bloquear o terminal.
+- Espaçamento: 22px entre parágrafos em desktop, 20px em celular, line-height 1.95 e separação de listas, comandos, links e botões.
+- Os quatro módulos foram conferidos em viewport de 390px: largura do conteúdo 375px (área útil), sem overflow horizontal.
+- Arquivos preparados para publicação no repositório conectado; nenhum Codespace foi criado ou validado remotamente.

@@ -1,6 +1,6 @@
 # SRE Lab
 
-Plataforma de aprendizado prático em português para Linux, Docker, OpenTelemetry e SRE. Este repositório contém o **protótipo de frontend**, executado localmente, com atividades e ambientes simulados.
+Plataforma de aprendizado prático em português para Linux, Docker, OpenTelemetry e SRE. Este repositório contém o **protótipo de frontend**, atividades simuladas e a aplicação didática Bean & Byte com um servidor Node.js executável em Docker.
 
 ## Executar localmente
 
@@ -22,7 +22,7 @@ O parser YAML usado pelo navegador está incluído em `assets/vendor/`. A instal
 | Módulo | Etapas | Conteúdo |
 | --- | ---: | --- |
 | Linux Foundations | 20 | Navegação, arquivos, permissões, logs, processos, serviços e investigação |
-| Container Essentials | 14 | Imagens, containers, volumes, Compose, registry, Git e e-commerce |
+| Container Essentials | 17 | Imagens, containers, volumes, Compose, registry, Git e e-commerce |
 | OpenTelemetry | 32 | Sinais, SDKs, Collector, YAML, métricas de infraestrutura e roteamento |
 | Reliability Foundations | 8 | SLIs, SLOs, orçamento de erro e resposta a incidentes |
 
@@ -100,3 +100,46 @@ git push origin main
 ```
 
 Revise o diff antes de enviar. `node_modules`, arquivos `.env`, chaves e arquivos temporários são excluídos pelo `.gitignore`.
+
+
+## Bean & Byte — cafeteria do laboratório
+
+- Preview integrado: `/laboratorio.html?modulo=docker` → Abrir cafeteria.
+- Loja completa: `/coffee/index.html`, com oito cafés, filtros, moagem, sacola persistente, entrega e checkout fictício.
+- O preview estático executa o checkout no navegador. Nenhuma compra ou cobrança é real.
+- Servidor didático: `node coffee/server.mjs` → http://localhost:8080.
+- Docker: `docker compose up -d --build` → http://localhost:8080; encerre com `docker compose down`.
+- API: `GET /api/health`, `GET /api/products`, `POST /api/checkout`, `GET /metrics`.
+- Totais e itens são validados pelo servidor. Falha de pagamento é intencional, por requisição, para estudo. Pedidos não são persistidos; os contadores zeram ao reiniciar.
+- O `trace_id` é um identificador didático de correlação. Não há SDK OTel ou exportação real de spans nesta aplicação ainda.
+- Esta primeira arquitetura tem um serviço com frontend e API. Não representa os três serviços da animação conceitual da home.
+- Testes: `node verify-coffee.mjs`.
+
+## Hands-on no GitHub Codespaces
+
+A configuração `.devcontainer/devcontainer.json` prepara Node.js 22, Docker-in-Docker e portas 3000/8080. O botão Iniciar Lab abre o repositório no GitHub Codespaces e carrega esses arquivos após o aluno confirmar a criação.
+
+1. Conta pessoal GitHub é pré-requisito para a prática real (Linux simulado não exige conta).
+2. [Criar Codespaces](https://codespaces.new/brunoxy01/sre-lab-app): confira conta pagadora, tipo de máquina, franquia e orçamento antes de confirmar.
+3. Aguarde a preparação; na raiz do repositório, execute `docker compose up -d --build`.
+4. Abra a porta 8080 em Ports, com visibilidade privada. Para a plataforma, `npm run dev` e porta 3000.
+5. Ao terminar, `docker compose down` e **Stop codespace** no GitHub. Armazenamento continua contando enquanto o Codespace existir; exclua após salvar o trabalho.
+
+[Documentação de criação](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/setting-up-your-repository/facilitating-quick-creation-and-resumption-of-codespaces) · [Franquia e cobrança](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces).
+
+O site não cria uma máquina automaticamente, não obtém tokens do aluno e não verifica conclusão no ambiente remoto. Autenticação, verificação remota e emissão de certificados continuam fora deste preview.
+
+## Linux e feedback visual
+
+As 20 etapas incluem contexto, evidência esperada, confusões comuns e links de referência. A comparação de distribuições cobre Ubuntu, Debian, Fedora, família RHEL, Arch e openSUSE. O simulador aceita `cat /etc/os-release`, preserva diretórios e interpreta os comandos suportados; não executa shell real. Comandos esperados aceitos disparam confetes CSS (sem movimento com prefers-reduced-motion). Terminais usam indicadores decorativos vermelho, amarelo e verde.
+
+A revisão Docker muda o conteúdo e tem 17 etapas. O progresso da versão anterior é preservado em `srelab-docker-legacy-progress`; a nova prática começa separadamente para não aproveitar respostas antigas em perguntas novas.
+
+
+## Jornada guiada e execução Linux
+
+Docker oferece apresentação da cafeteria, oito conceitos com documentação oficial, botão Iniciar Lab, retomada de Codespaces e comandos copiáveis com evidências esperadas em cada etapa. A prática remota pode ser registrada por declaração do aluno e seguida da questão de entendimento; isso não valida remotamente uma máquina e não emite certificação.
+
+No Linux, `sudo apt update` mostra uma sequência progressiva de consulta aos repositórios, índices e dependências. Registra a atualização dos índices localmente, sem instalar pacotes. `sudo apt upgrade` tem uma simulação separada de instalação; `apt list --upgradable` lista os três pacotes ilustrativos. A explicação final diferencia as operações. Navegar para outra etapa cancela o playback e libera o terminal. Preferência por movimento reduzido é respeitada.
+
+Todos os módulos compartilham espaçamento ampliado entre parágrafos, itens de listas, blocos de comando, referências, botões e painéis expansíveis, inclusive no celular.
