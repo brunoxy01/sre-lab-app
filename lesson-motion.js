@@ -174,6 +174,15 @@ function snapshotScene(){
  <g font-size="16"><text x="101" y="218" class="photo-retouch">Edição posterior</text><text x="300" y="218">git add</text><text x="499" y="218">git commit</text></g>
  </svg>`;
 }
+function meterScene(readings){
+ return `<svg viewBox="0 0 600 242" fill="currentColor">
+ ${readings.map(([name,value,portion],i)=>`<g transform="translate(30 ${48+68*i})">
+  <text font-size="21">${name}</text>
+  <text x="540" text-anchor="end" font-size="21">${value}</text>
+  <rect y="12" width="540" height="12" rx="6" fill="#243230"/>
+  <rect class="meter-fill meter-${i}" y="12" width="${540*portion}" height="12" rx="6"/>
+ </g>`).join('')}</svg>`;
+}
 function folderScene(){
  const folder='<path d="M0 0h15l6 6h24v27H0Z" fill="#23381c"/><path d="M0 11h45"/>';
  return `<svg viewBox="0 0 600 250" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
@@ -212,6 +221,10 @@ window.mountLessonMotion=function(root,key,title,mode,name,lesson){
  const commands=story&&commandFrames(lesson.command,key,lesson.index);
  const recipe=story&&key==='docker'&&lesson.index===2;
  const photo=story&&key==='git'&&[6,7].includes(lesson.index);
+ const meters=story&&key==='linux'&&({
+   13:[['Disco inteiro','20G',1],['Espaço usado','8G · 40%',.4],['Logs da loja','320M · ≈ 1,6%',.016]],
+   14:[['Memória física','2,0 GiB',1],['Livre','1,0 GiB',.5],['Disponível (inclui livre)','1,4 GiB',.7]]
+ })[lesson.index];
  const tree=story&&key==='linux'&&lesson.index===3;
 
  root.disposeMotion?.();
@@ -227,7 +240,7 @@ window.mountLessonMotion=function(root,key,title,mode,name,lesson){
    p.nodes=story.frames.map(([label,note])=>['',label,note]);
    p.captions=story.frames.map(frame=>frame[2]);
  }
- root.className='lesson-motion';root.dataset.module=key;root.innerHTML=`<div class="motion-head"><div><span class="eyebrow">VISUALIZE O CONCEITO</span><h3>${p.title}</h3></div><span class="motion-counter"></span></div><div class="motion-scene" aria-hidden="true">${recipe?dockerfileScene():photo?snapshotScene():tree?folderScene():scene(key,p,title)}</div><p class="motion-caption" aria-live="polite"></p><div class="motion-controls"><button type="button" data-motion="play">Assistir explicação</button><button type="button" data-motion="next">Próximo quadro →</button><button type="button" data-motion="reset">Reiniciar</button></div>`;
+ root.className='lesson-motion';root.dataset.module=key;root.innerHTML=`<div class="motion-head"><div><span class="eyebrow">VISUALIZE O CONCEITO</span><h3>${p.title}</h3></div><span class="motion-counter"></span></div><div class="motion-scene" aria-hidden="true">${meters?meterScene(meters):recipe?dockerfileScene():photo?snapshotScene():tree?folderScene():scene(key,p,title)}</div><p class="motion-caption" aria-live="polite"></p><div class="motion-controls"><button type="button" data-motion="play">Assistir explicação</button><button type="button" data-motion="next">Próximo quadro →</button><button type="button" data-motion="reset">Reiniciar</button></div>`;
  const caption=root.querySelector('.motion-caption');
  if(story){
    if(story.definition){const intro=document.createElement('p');intro.className='story-intro';intro.textContent=story.definition;root.querySelector('.motion-head').after(intro);}
