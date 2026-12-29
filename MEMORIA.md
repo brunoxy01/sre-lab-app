@@ -60,3 +60,7 @@ Adicionados gráficos de carga, amostras de memória e disco, YAML com foco no r
 ### Animar no Linux os arquivos, permissões, filtros, pacotes e a rede
 
 As cenas de Linux exibem exemplos visuais de navegação, seleção de linhas, grupos de acesso, consultas e andamento do APT. As telas representam cenários didáticos e não leem o estado atual do terminal. Controles e larguras testados no Chrome.
+
+### Ilustrar o ciclo da cafeteria e do Docker
+
+Adicionados exemplos animados de cliente e daemon, volume independente, Compose, checkout, cache, tags, métricas e histórico. Mantidos os desenhos do Dockerfile e da aplicação empacotada. Revisados os controles em três larguras.

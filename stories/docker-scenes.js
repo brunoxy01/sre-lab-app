@@ -1,0 +1,53 @@
+(() => {
+ const {accent,ink,muted,good,bad,blue,t,box,dot,path,anim,flow,win,list,terminal,chart,scenes}=window.lessonStage;
+ function stack(title,layers,p){
+   return t(300,33,title,ink,21,'middle')+layers.map((label,j)=>{
+     const y=170-j*54;
+     return anim('pop',path('M142 '+y+'l158 -34 158 34v26l-158 36-158-36Z',j===p?good:blue)+
+       box(188,y-11,224,36,'#173447')+t(300,y+14,label,j===p?good:ink,19,'middle'),.45*j);
+   }).join('');
+ }
+ function order(i,p){
+   const failed=i===10&&p!==2;
+   const c=failed?bad:good;
+   return win(18,12,564,246,i===7?'GET /api/health':'coffee · pedido #42')+
+     box(42,77,165,153,'#e7d7bb')+dot(124,130,43,'#b89e78')+box(152,120,25,25,'white')+
+     dot(124,130,35,'#fff')+dot(124,130,28,'#874524')+anim('breathe',dot(124,130,15,'#f2cea4'))+
+     t(125,205,'Bean & Byte','#382619',19,'middle')+
+     anim('rise',t(237,102,i===7?'Verificar serviço':'POST /api/checkout',ink,20))+
+     anim('grow',box(237,126,failed?305:148,14,c))+
+     anim('rise',t(237,182,failed?'503 · timeout':i===7?'200 · saudável':'201 · aprovado',c,22),.8)+
+     t(237,216,i===7?'Agora teste a compra':failed?'payment provider timeout':'payment approved',muted,17);
+ }
+ scenes.docker=(i,p)=>{
+   if(i===0)return win(21,13,558,244,'docker version')+t(53,98,'Client',blue,22)+t(424,98,'Server',good,22)+
+     flow('M117 118H468')+flow('M468 159H117',good)+anim('packet',box(271,103,58,29,blue)+t(300,124,'API','#07121a',16,'middle'))+
+     t(300,223,['Docker CLI · comando local','Docker Engine · execução','Cliente e daemon conectados'][p],ink,20,'middle');
+   if(i===1||i===2||i===3)return '';
+   if(i===4)return terminal('docker logs coffee',['Node.js · porta 8080','stdout   /    POST /api/checkout','order_id   /    018c0d','status      /    201 · aprovado'],[0,1,2][p]);
+   if(i===5)return t(300,37,'Volume independente',ink,21,'middle')+
+     anim('pop',box(43,73,215,141,'#122533',blue)+t(150,126,'coffee',blue,23,'middle')+t(150,170,'container',muted,18,'middle'))+
+     path('M261 142h25m28 0h23',muted)+path('M290 132l20 20m0-20-20 20',bad,3)+
+     [0,1,2].map(j=>anim('rise',box(362,139-j*36,182,48,'#203731',good,22),j*.27)).join('')+
+     t(455,137,'coffee-data',ink,19,'middle')+t(300,249,['docker volume create','driver local','sem montagem na loja'][p],accent,17,'middle');
+   if(i===6||i===16){
+     const down=i===16;
+     return t(300,35,'compose.yaml',ink,23,'middle')+
+     flow('M300 47v39')+box(71,85,458,125,'#10202a',blue)+
+     anim('pop',box(92,104,169,87,'#223c4c')+t(176,155,'coffee',ink,23,'middle'))+
+     flow('M260 145H360')+anim('rise',t(431,152,down?'fechada':':8080',down?bad:good,19,'middle'),.55)+
+     t(300,245,(down?['Parando o serviço','Removendo a rede','Pare o Codespace']:['Liberar a porta','Subindo a loja','Health check · OK'])[p],ink,19,'middle');
+   }
+   if(i===7||i===10)return order(i,p);
+   if(i===8)return stack('node:24-alpine · download',['Alpine Linux','Node.js 24','cache local'],p);
+   if(i===9)return win(20,12,560,246,'docker images · duas referências')+box(41,105,181,74,'#1b3442',blue)+t(131,150,'ID 8af3…',ink,22,'middle')+
+     flow('M222 140Q272 140 306 94H351')+flow('M222 140Q272 140 306 193H351')+
+     anim('rise',t(365,100,'bean-byte:v1',good,18))+
+     anim('pop',t(365,199,'bean-byte:workshop',blue,17),.7);
+   if(i===11)return chart('Checkout · duas tentativas',[['Pedidos','2',1],['Erros','1',.5],['Taxa de erro','50%',.5]],p);
+   if(i===12)return chart('docker stats · amostra',[['CPU','12%',.12],['Memória','64 / 256 MiB',.25],['Rede · escala 1 MB','400 KB',.4]],p);
+   if(i===13)return terminal('git status --short',['coffee/catalog.mjs',' M   arquivo alterado','M    alteração preparada','Sem saída após commit limpo'],[0,1,3][p]);
+   if(i===14)return terminal('coffee/catalog.mjs',['@@ notas sensoriais @@','− chocolate e castanhas','+ chocolate e castanhas tostadas','preço · sem mudança'],p);
+   if(i===15)return terminal('git log -5 --oneline',['c409b3  notas sensoriais','87fe61  revisar frete','09a21e  ajustar checkout','bc671a  iniciar catálogo'],p);
+ };
+})();

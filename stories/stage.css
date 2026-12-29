@@ -42,3 +42,6 @@
 .is-playing[data-phase="0"] :is(.meter-1,.meter-2),.is-playing[data-phase="1"] .meter-2{animation:none}
 .is-playing .tree-stage path,.is-playing[data-phase="1"] .file-stage path,.is-playing[data-phase="2"] .result-stage path{stroke-dasharray:230;animation:draw-tree 4s ease-in-out infinite}
 @keyframes draw-tree{0%{stroke-dashoffset:230}55%,100%{stroke-dashoffset:0}}
+
+.is-playing[data-phase="0"] .recipe-layer.layer-0,.is-playing[data-phase="1"] .recipe-layer.layer-2,.is-playing[data-phase="2"] .recipe-layer.layer-1{animation:viz-rise 3s infinite}
+.is-playing .storefront circle:last-of-type{animation:viz-breathe 2.5s infinite;transform-origin:center;transform-box:fill-box}
