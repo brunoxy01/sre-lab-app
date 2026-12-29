@@ -40,3 +40,7 @@ A receita do Dockerfile liga FROM, COPY, RUN e CMD à imagem da cafeteria. Uma c
 ### Animar os desenhos de commits, merge, trunk-based, hotfix e SemVer
 
 Quadro Git em movimento inspirado nas anotações do autor. O aluno controla os passos ou assiste à sequência. O exercício de versão parte de v1.10.22 e distingue feature de release. Testei todos os quadros em desktop e celular. Links diretos usam ?modulo=git&quadro=merge ou quadro=version.
+
+### Relacionar os três sinais da cafeteria às 40 aulas de OpenTelemetry
+
+Cada aula apresenta o conceito, uma analogia e três explicações com exemplos. No Chrome, os 303 quadros dos quatro cursos tinham comandos e legendas distintas por etapa nas larguras de 390, 768 e 1280 px. Verificados reprodução automática, pausa, oito modelos de destino e redirecionamento de SRE para Git.
