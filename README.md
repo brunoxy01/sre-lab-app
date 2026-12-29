@@ -23,7 +23,7 @@ O parser YAML usado pelo navegador está incluído em `assets/vendor/`. A instal
 | --- | ---: | --- |
 | Linux Foundations | 20 | Navegação, arquivos, permissões, logs, processos, serviços e investigação |
 | Container Essentials | 17 | Imagens, containers, volumes, Compose, registry, Git e e-commerce |
-| OpenTelemetry | 32 | Sinais, SDKs, Collector, YAML, métricas de infraestrutura e roteamento |
+| OpenTelemetry | 40 | Sinais, SDKs, Collector, YAML, métricas de infraestrutura e roteamento |
 | Git & GitHub | 24 | Branches, commits, revisão, CI, deploy e reversão |
 
 - Home responsiva com animações, topologia interativa e badges próprias.
