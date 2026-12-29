@@ -64,3 +64,7 @@ As cenas de Linux exibem exemplos visuais de navegação, seleção de linhas, g
 ### Ilustrar o ciclo da cafeteria e do Docker
 
 Adicionados exemplos animados de cliente e daemon, volume independente, Compose, checkout, cache, tags, métricas e histórico. Mantidos os desenhos do Dockerfile e da aplicação empacotada. Revisados os controles em três larguras.
+
+### Visualizar o histórico, os diffs e os jobs de GitHub Actions
+
+Novas cenas para revisão, branches, histórico, sincronização, reversão, testes e deploy. No Chrome, percorri os 303 quadros e comparei propriedades de animação em dois instantes. Todos mostraram variação e nenhum usou o diagrama genérico de três ícones.
