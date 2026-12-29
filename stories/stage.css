@@ -1,0 +1,39 @@
+.motion-scene .viz{font-family:ui-monospace,Consolas,monospace;overflow:hidden}
+.viz [class^=viz-]{transform-box:fill-box;transform-origin:center;animation-delay:var(--delay,0s)}
+.viz .viz-grow{transform-origin:left center}
+.viz .viz-travel path{stroke-dasharray:15 380;stroke-dashoffset:-65}
+.is-playing .viz .viz-travel path{animation:viz-flow 2.7s linear infinite}
+.is-playing .viz .viz-grow{animation:viz-grow 5s var(--delay) ease-in-out infinite backwards}
+.is-playing .viz .viz-rise{animation:viz-rise 5s var(--delay) ease-in-out infinite backwards}
+.is-playing .viz .viz-pop{animation:viz-pop 4s var(--delay) ease-in-out infinite backwards}
+.is-playing .viz .viz-sweep{animation:viz-sweep 4s var(--delay) ease-in-out infinite}
+.is-playing .viz .viz-packet{animation:viz-packet 4s var(--delay) ease-in-out infinite}
+.is-playing .viz .viz-breathe{animation:viz-breathe 2.2s var(--delay) ease-in-out infinite}
+@keyframes viz-flow{to{stroke-dashoffset:-460}}
+@keyframes viz-grow{0%{transform:scaleX(.02)}32%,92%{transform:scaleX(1)}100%{opacity:.2}}
+@keyframes viz-rise{0%,100%{opacity:.3;transform:translateY(5px)}14%,94%{opacity:1;transform:none}}
+@keyframes viz-pop{0%,100%{opacity:.15;transform:scale(.75)}25%,92%{opacity:1;transform:scale(1)}}
+@keyframes viz-sweep{0%,100%{transform:translateY(-42px)}50%{transform:translateY(42px)}}
+@keyframes viz-packet{0%{opacity:0;transform:translateX(-107px)}22%,77%{opacity:1}100%{opacity:0;transform:translateX(107px)}}
+@keyframes viz-breathe{50%{opacity:.45;transform:scale(.9)}}
+.lesson-motion.is-playing .motion-counter{border-bottom:2px solid var(--motion-color)}
+@media(prefers-reduced-motion:reduce){.lesson-motion .viz *{animation:none!important}}
+.span-tools{margin:16px 0 22px;padding:0 2px}
+.span-tools div{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.span-tools button{border-radius:9px;border:1px solid #49534c;background:#101815;color:#dce7dc;padding:10px 12px;cursor:pointer;font-size:14px}
+.span-tools [aria-pressed=true]{color:#15140c;background:var(--motion-color)}
+.span-tools p{font-size:1rem;line-height:1.65;margin:15px 0}
+.span-tools code,.span-tools strong{display:block;margin:6px 0}
+.span-tools code{font-size:.85rem;color:var(--motion-color)}
+.span-tools small{color:#afbeb8}
+.trace-map .span-fill{transform-box:fill-box;transform-origin:left}
+.trace-map .time-cursor,.trace-map .request-packet{opacity:0}
+:is(.is-playing .trace-map,.trace-replay) .request-packet{animation:request 5s ease-in-out both}
+:is(.is-playing .trace-map,.trace-replay) .span-fill{animation:duration 5s linear both}
+:is(.is-playing .trace-map,.trace-replay) .span-1{animation-delay:.36s;animation-duration:4.3s}
+:is(.is-playing .trace-map,.trace-replay) .span-2{animation-delay:.72s;animation-duration:3.6s}
+:is(.is-playing .trace-map,.trace-replay) .time-cursor{animation:elapsed 5s linear both}
+@keyframes request{0%,100%{opacity:0;transform:none}8%,92%{opacity:1;transform:translateX(90px)}18%,82%{opacity:1;transform:translateX(289px)}24%,75%{opacity:1;transform:translateX(360px)}}
+@keyframes duration{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
+@keyframes elapsed{0%{opacity:0}5%,95%{opacity:.8}100%{opacity:0;transform:translateX(347px)}}
+@media(max-width:550px){.span-tools button{font-size:13px;padding:9px 8px}}

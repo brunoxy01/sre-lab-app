@@ -246,8 +246,16 @@ window.mountLessonMotion=function(root,key,title,mode,name,lesson){
    if(story.definition){const intro=document.createElement('p');intro.className='story-intro';intro.textContent=story.definition;root.querySelector('.motion-head').after(intro);}
    caption.insertAdjacentHTML('beforebegin','<div class="story-tabs">'+story.frames.map(([label],i)=>`<button type="button" data-motion="jump" data-index="${i}"><small>0${i+1}</small> ${label}</button>`).join('')+'</div><pre class="story-command"></pre>');
  }
+ const tracePanel=story&&key==='otel'&&window.traceExplorer(root,lesson.index,reduce);
  const show=()=>{
  if(story){
+   const canvas=root.querySelector('.motion-scene');
+   if(tracePanel)tracePanel(phase);
+   else {
+     const drawing=window.lessonStage.draw(lesson.course,lesson.index,phase,story);
+     if(drawing)canvas.innerHTML=drawing;
+   }
+
    root.querySelectorAll('[data-motion=jump]').forEach((b,i)=>b.setAttribute('aria-pressed',String(phase===i)));
    const line=root.querySelector('.story-command');
    line.textContent=commands[phase];
@@ -276,7 +284,7 @@ if(document.querySelector('#step-description')){
    previous?.();
    const [title,,command]=curriculum[moduleKey].steps[current];
    const mode=command.match(/node otel\/lab.mjs (\w+)/)?.[1];
-   window.mountLessonMotion(section,moduleKey,title,mode,title.replace(/^(Enviar métricas ao |Investigar traces no |Exportar para )/,''),{index:current,command});
+   window.mountLessonMotion(section,moduleKey,title,mode,title.replace(/^(Enviar métricas ao |Investigar traces no |Exportar para )/,''),{index:current,command,course:moduleKey});
  };
  window.renderWorkbench();
  document.addEventListener('visibilitychange',()=>{if(document.hidden)section.disposeMotion?.();});

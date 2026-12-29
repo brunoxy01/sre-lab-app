@@ -48,3 +48,7 @@ Cada aula apresenta o conceito, uma analogia e três explicações com exemplos.
 ### Acrescentar analogias de Linux e animar o uso de disco e memória
 
 As 20 etapas de Linux conectam o conceito a uma situação cotidiana. Barras animadas na mesma escala comparam disco e logs, memória livre e disponível. Repetida a verificação dos 303 quadros em três larguras.
+
+### Animar o caminho da requisição e permitir a inspeção dos spans
+
+Dez aulas de OpenTelemetry usam um pedido simulado com três serviços. A linha do tempo mostra duração e sobreposição. O modo de propagação mostra trace ID, span ID e pai. O aluno alterna compra e timeout ou seleciona um span. Testados os dois resultados no desktop e celular.
