@@ -1,0 +1,27 @@
+.git-board{border:1px solid #55426b;border-radius:20px;background:linear-gradient(140deg,#201b2a,#0b100f 65%);margin:24px 0;scroll-margin-top:100px}
+.git-board[hidden]{display:none}
+.git-board summary{padding:21px;color:#dfc1ff;cursor:pointer;font-weight:650}
+.gb-body{padding:0 clamp(14px,3vw,28px) 24px}
+.gb-nav,.gb-choice,.gb-control{display:flex;gap:7px;flex-wrap:wrap}
+.git-board button{cursor:pointer;padding:10px 14px;border-radius:10px;border:1px solid #53485e;background:#15151b;color:#e7e3ef;font-size:14px;transition:background .3s}
+.git-board button:hover,.git-board button[aria-pressed=true]{background:#dfc1ff;color:#1a1323}
+.git-board button:disabled{opacity:.45;cursor:default}
+.git-board h3{font-size:1.45rem;margin:24px 0 14px}
+.git-board p{line-height:1.7;font-size:1rem;margin:18px 0}
+.gb-canvas{background:radial-gradient(#ffffff15 1px,transparent 1px) 0 0/18px 18px,#070d0e;border-radius:14px;padding:18px 0;text-align:center}
+.gb-canvas svg{width:100%;max-width:720px;font:500 21px system-ui}
+.gb-frame{opacity:0;transition:opacity .5s}
+.gb-frame.revealed{opacity:1}
+.gb-frame .gb-track{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s}
+.revealed .gb-track{stroke-dashoffset:0}
+.revealed circle{animation:gb-in .8s ease-out both;transform-origin:center;transform-box:fill-box}
+.gb-digits{display:flex;justify-content:center;align-items:center;gap:4%;padding:20px 0;font:14px monospace;color:#bac4bb}
+.gb-digits b{display:block;font-size:clamp(36px,6vw,74px)}
+.gb-digits i{font-size:36px}
+.gb-digits .changed{color:#c9fa82;animation:gb-in .6s ease-out}
+.gb-choice{margin-top:16px;justify-content:center}
+.gb-control{justify-content:space-between}
+.gb-note{min-height:5.1em}
+@keyframes gb-in{from{transform:scale(.65);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:560px){.git-board button{font-size:13px;padding:9px}.gb-canvas svg{font-size:23px}.gb-note{min-height:10em}}
+@media(prefers-reduced-motion:reduce){.git-board *{animation:none!important;transition:none!important}}
