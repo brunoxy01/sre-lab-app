@@ -40,7 +40,11 @@
         <pre>node otel/lab.mjs ${key}</pre><p>Abra a porta privada 8080 em Ports. Faça uma compra e simule uma falha. Aguarde alguns segundos para o envio dos lotes. ${verify}</p>
         <details><summary>Arquivos e encerramento</summary><p>Veja coffee/telemetry.mjs e otel/${key}.yaml no projeto. Para encerrar os serviços, execute o comando abaixo e pare o Codespace no GitHub.</p><pre>node otel/lab.mjs down</pre></details>`;
       }
-      select.onchange=()=>{show();window.refreshDestination?.(select.value,modes[select.value][0]);};
+      select.onchange=()=>{
+        show();
+        window.refreshDestination?.(select.value,modes[select.value][0]);
+        document.querySelector('.lesson-motion').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      };
       show();
     }
     section.insertAdjacentHTML('beforeend',`<a target="_blank" rel="noopener noreferrer" href="https://github.com/codespaces">Retomar ambiente ↗</a><p>Confira a franquia e quem paga antes de criar. Mantenha as portas privadas e pare o Codespace ao terminar. O armazenamento pode continuar gerando custos.</p>`);

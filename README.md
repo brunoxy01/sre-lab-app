@@ -30,7 +30,7 @@ O parser YAML usado pelo navegador está incluído em `assets/vendor/`. A instal
 - Login ilustrativo e portal com perfil, retomada das atividades e coleção de conquistas.
 - Terminal Linux virtual com diretório e arquivos simulados persistidos no navegador.
 - Editor YAML com parser local, indicação de erros e validação educativa de pipelines.
-- Modelos para debug, hostmetrics, filelog, Dynatrace, Grafana, Prometheus, separação de sinais e fan-out.
+- Modelos para debug, hostmetrics, filelog, Datadog, Jaeger, Dynatrace, Grafana, Prometheus, separação de sinais e fan-out.
 - E-commerce incorporado com carrinho, pagamento fictício, falha controlada e correlação entre logs e traces.
 - Questionário final por módulo, pontuação e indicação dos assuntos a revisar.
 - Checkout demonstrativo, sem cobrança ou coleta de dados bancários.
@@ -69,7 +69,7 @@ HTML, CSS e JavaScript sem framework de frontend. O servidor usa módulos nativo
 
 ## Limites do protótipo
 
-**Não é uma plataforma pronta para produção.** Login, assinatura, infraestrutura e envio de telemetria são demonstrativos. Nenhuma máquina ou container real é provisionado e nenhum Collector real é executado.
+**Não é uma plataforma pronta para produção.** Login, assinatura, terminal e editor no navegador são demonstrativos. O site não cria máquinas automaticamente. O roteiro no Codespaces inicia containers reais e pode enviar dados externos quando o aluno executa os comandos e configura as credenciais.
 
 O estado é salvo no `localStorage` do navegador, pode ser alterado pelo próprio usuário e não é sincronizado entre dispositivos. Pontuação local não comprova conclusão e não emite certificados. As badges são propostas próprias do SRE Lab, sem integração com Credly ou certificação de terceiros.
 
@@ -117,7 +117,7 @@ Revise o diff antes de enviar. `node_modules`, arquivos `.env`, chaves e arquivo
 
 ## Hands-on no GitHub Codespaces
 
-A configuração `.devcontainer/devcontainer.json` prepara Node.js 22, Docker-in-Docker e portas 3000/8080. O botão Iniciar Lab abre o repositório no GitHub Codespaces e carrega esses arquivos após o aluno confirmar a criação.
+A configuração `.devcontainer/devcontainer.json` prepara Node.js 22, Docker-in-Docker e portas 3000, 8080, 9090 e 16686. O botão Iniciar Lab abre o repositório no GitHub Codespaces e carrega esses arquivos após o aluno confirmar a criação.
 
 1. Conta pessoal GitHub é pré-requisito para a prática real (Linux simulado não exige conta).
 2. [Criar Codespaces](https://codespaces.new/brunoxy01/sre-lab-app): confira conta pagadora, tipo de máquina, franquia e orçamento antes de confirmar.

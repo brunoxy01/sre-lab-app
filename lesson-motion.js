@@ -10,14 +10,167 @@ function planFor(key,title=''){
  if(key==='linux'&&/pacote|atualiza|instala/i.test(title)){plan.title='Índice atualizado, instalação consciente.';plan.nodes=[['↻','Repositório','catálogo remoto'],['≡','Índice local','apt update'],['↓','Pacotes','apt install / upgrade']];plan.captions=['Os repositórios publicam índices com versões e dependências disponíveis. A máquina consulta as fontes configuradas.','apt update baixa os índices para o sistema local. Ele não instala novas versões dos pacotes já presentes.','apt install instala o pacote escolhido e suas dependências; apt upgrade atualiza os pacotes instalados quando possível. São operações diferentes.'];}
  if(key==='linux'&&/log|investiga|serviço|processo/i.test(title)){plan.title='O serviço deixa pistas.';plan.nodes=[['⚙','Processo','aplicação'],['≡','Log','eventos registrados'],['⌕','Diagnóstico','estado + evidências']];plan.captions=['Um processo executa a aplicação. Um serviço pode ser gerenciado pelo systemd, que controla seu ciclo de vida.','A aplicação registra eventos e erros. tail, grep e journalctl ajudam a localizar as pistas relevantes.','Compare o log com o estado atual e o comportamento HTTP. Depois de corrigir a causa, repita as verificações.'];}
  if(key==='docker'&&/compose|rede|serviços|volume/i.test(title)){plan.package=false;plan.title='Compose conecta os serviços.';plan.nodes=[['≡','Compose','serviços e rede'],['☕','MyApp','container web'],['▤','Dados','volume persistente']];plan.captions=['compose.yaml declara como iniciar os serviços, suas configurações, redes e volumes. Compose não é um cluster de produção.','Os serviços da mesma rede podem se encontrar por nome. Publicar uma porta permite acesso de fora dessa rede.','Um volume mantém os dados fora da camada gravável do container. Remover o volume também remove essa persistência: confira antes de limpar.'];}
- if(key==='git'&&/CI|Actions|pipeline|deploy|publica|entrega|integrar/i.test(title)){plan.title='Do pull request ao deploy.';plan.nodes=[['⑂','Review','pull request'],['✓','CI','testes no runner'],['↗','Deploy','GitHub Pages']];plan.captions=['A branch apresenta uma mudança para revisão. Confira o diff e os critérios antes de integrar.','O workflow executa testes sobre uma revisão específica. Um check verde confirma os testes definidos, não todos os comportamentos possíveis.','O deploy publica o artefato aprovado. Neste laboratório, Pages entrega apenas o frontend; abra o site e confirme a revisão publicada.'];}
+ if(key==='git'&&/branch|pull request|feedback|conflito|sincronizar/i.test(title)){
+   plan.title='Como uma mudança chega à main';
+   plan.nodes=[['','Branch','feat/coffee-notes'],['','Revisão','pull request'],['','Merge','main']];
+   plan.captions=['Abra uma branch a partir de main. Edite a nota sensorial do café e registre o commit na sua branch.','Envie a branch ao seu fork. No pull request, compare o que mudou e responda aos comentários com novos commits.','Depois da revisão e dos testes, o merge integra a mudança. Atualize sua cópia local de main para conferir o resultado.'];
+ }
+ if(key==='git'&&/\bCI\b|Actions|pipeline|deploy|publica|entrega|integrar/i.test(title)){plan.title='Do pull request ao deploy.';plan.nodes=[['⑂','Review','pull request'],['✓','CI','testes no runner'],['↗','Deploy','GitHub Pages']];plan.captions=['A branch apresenta uma mudança para revisão. Confira o diff e os critérios antes de integrar.','O workflow executa testes sobre uma revisão específica. Um check verde confirma os testes definidos, não todos os comportamentos possíveis.','O deploy publica o artefato aprovado. Neste laboratório, Pages entrega apenas o frontend; abra o site e confirme a revisão publicada.'];}
  if(key==='otel'&&/separ|duplic|fan.out|rote/i.test(title)){plan.title='Um Collector, destinos independentes.';plan.nodes=[['⇢','Receber','OTLP'],['⑂','Roteamento','pipelines por sinal'],['◉','Destinos','exporters']];plan.captions=['O receiver aceita os sinais enviados pela aplicação. Receber um sinal não implica enviá-lo a todos os destinos.','Cada pipeline declara seus receivers, processors e exporters. Logs podem ir a um destino e traces a outro.','Listar dois exporters na mesma pipeline replica aquele sinal. Isso pode aumentar tráfego, armazenamento e custos nos dois destinos.'];}
+ const explain=(heading,labels,captions)=>{
+   plan.title=heading;
+   plan.package=false;
+   plan.nodes=labels.map(([a,b])=>['',a,b]);
+   plan.captions=captions;
+ };
+ if(key==='linux'&&/onde estou|diretório|pasta|organizar/i.test(title))explain('O caminho começa no diretório atual',[['Localizar','pwd'],['Navegar','cd /var/log'],['Conferir','ls -la']],[
+   'O shell mantém um diretório de trabalho. pwd imprime o caminho completo a partir da raiz, representada pela barra inicial.',
+   'cd /var/log parte da raiz. Já cd .. sobe um nível a partir da pasta em que você está. Alterar o diretório atual não move os arquivos.',
+   'ls -la lista o conteúdo, inclusive arquivos ocultos. Antes de criar uma pasta com mkdir, confirme com pwd onde ela vai aparecer.']);
+ if(key==='linux'&&/permiss/i.test(title))explain('Quem consegue ler o arquivo?',[['Identidade','id'],['Permissões','rw- r-- ---'],['Resultado','640']],[
+   'Um serviço pode usar uma conta diferente da sua. Compare os grupos dessa conta com o proprietário e o grupo do arquivo.',
+   'Leia o modo 640 em três grupos. O dono pode ler e escrever, o grupo pode ler e os demais ficam sem acesso.',
+   'Confira o modo com ls -l. Para abrir o arquivo, a conta também precisa conseguir atravessar cada diretório do caminho.']);
+ if(key==='docker'&&/registry|versão/i.test(title))explain('Do registry à máquina local',[['Registro','registry'],['Imagem','tag ou digest'],['Cache','docker images']],[
+   'O registry armazena imagens identificadas por repositório e versão. A referência indica ao Docker de onde baixar.',
+   'docker pull baixa as camadas que faltam. Uma tag pode mudar de destino, enquanto um digest identifica conteúdo específico.',
+   'Confira a imagem no cache local. O download termina antes de qualquer docker run e pode ser reutilizado por vários containers.']);
+ if(key==='docker'&&/checkout|falha|saúde|métricas/i.test(title))explain('O processo está vivo. A compra funciona?',[['Pedido','POST /api/checkout'],['Pagamento','201 ou 503'],['Evidência','logs + métricas']],[
+   'Finalize uma compra fictícia na cafeteria. O navegador envia o carrinho ao servidor para validar os itens e calcular o total.',
+   'Ative a falha controlada e tente de novo. O servidor pode continuar respondendo ao health check enquanto o pagamento retorna 503.',
+   'Verifique o log do pedido e compare os contadores de tentativas e erros em /metrics. Depois, desative a falha e repita a compra.']);
+ if(key==='otel'&&/propagar|span|correlacionar/i.test(title))explain('Um trace atravessa serviços',[['Checkout','trace A · span 1'],['Contexto','traceparent'],['Pagamento','trace A · span 2']],[
+   'Imagine dois serviços. O primeiro inicia um span para o checkout e gera um identificador de trace para a jornada.',
+   'Ao chamar o segundo serviço por HTTP, a instrumentação injeta o contexto no cabeçalho traceparent.',
+   'O segundo serviço extrai o contexto e inicia um span filho. O ID do trace é o mesmo, mas cada operação tem seu próprio ID de span.']);
+ if(key==='otel'&&/YAML|validar antes|configurar o collector|core e contrib/i.test(title))explain('Como o YAML conecta o Collector',[['Receiver','otlp'],['Processor','batch'],['Exporter','debug']],[
+   'Em receivers, defina otlp e o protocolo HTTP. A indentação indica quais opções pertencem ao protocolo.',
+   'Em processors, declare batch para agrupar eventos. Só declarar os componentes não faz o Collector executar o fluxo.',
+   'Na seção service.pipelines, ligue os três nomes ao sinal desejado. Confira se o exporter debug recebeu um lote antes de usar um destino externo.']);
  return plan;
 }
-window.mountLessonMotion=function(root,key,title){let phase=0,timer,playing=false;const p=planFor(key,title),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;root.className='lesson-motion';root.dataset.module=key;root.innerHTML=`<div class="motion-head"><div><span class="eyebrow">VISUALIZE O CONCEITO</span><h3>${p.title}</h3></div><span class="motion-counter"></span></div><div class="motion-scene" aria-hidden="true">${p.package?'<div class="motion-package"><div class="mini-web"><header>● ● ● &nbsp; bean-and-byte</header><strong>Seu café.</strong><span>Catálogo · checkout</span><span>Node.js + dependências</span></div><div class="container-shell"><small></small></div></div>':p.nodes.map((n,i)=>`${i?'<i class="motion-link"></i>':''}<div class="motion-node"><span class="motion-glyph">${n[0]}</span><b>${n[1]}</b><small>${n[2]}</small></div>`).join('')}</div><p class="motion-caption" aria-live="polite"></p><div class="motion-controls"><button type="button" data-motion="play">Assistir explicação</button><button type="button" data-motion="next">Próximo quadro →</button><button type="button" data-motion="reset">Reiniciar</button></div>`;
- const show=()=>{root.querySelector('.motion-counter').textContent=`0${phase+1} / 03`;root.querySelector('.motion-caption').textContent=p.captions[phase];root.querySelectorAll('.motion-node').forEach((n,i)=>n.classList.toggle('active',i<=phase));const box=root.querySelector('.motion-package');if(box){box.dataset.phase=phase;box.querySelector('small').textContent=['AMBIENTE','IMAGEM · MODELO','CONTAINER · RUNNING'][phase];}};
+function scene(key,plan,title) {
+  const text=(x,y,t,size=16)=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" stroke="none" fill="currentColor">${t}</text>`;
+  const path=d=>`<path d="${d}" fill="none"/>`;
+  const wire=d=>`<path opacity=".25" d="${d}"/><path class="pulse-wire" d="${d}"/>`;
+  const dot=(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#0b1517"/>`;
+  const wrap=s=>`<svg viewBox="0 0 600 250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
+  if(plan.package) return wrap(`
+    <g class="source-label">${text(126,40,'01   /   CÓDIGO',15)}${text(126,216,'Node.js + arquivos',16)}</g>
+    ${wire('M228 124 H338')}
+    <g class="image-layers">
+      ${[0,15,30].map(y=>`<path transform="translate(0 ${-y})" d="M316 162l114 -42 114 42v9l-114 43-114 -43Z" fill="#123b54"/>`).join('')}
+      <path d="M316 132l114 -42 114 42-114 43Z" fill="#206085"/>
+    </g>
+    <g class="shell-walls">
+      <path d="M316 132V54L430 12l114 42v78l-114 43Z" fill="#67d6ff" fill-opacity=".08"/>
+      ${path('M316 54l114 42 114-42M430 96v79')}
+      <path d="M316 54l114 42v79l-114-43Z" fill="#4889b5" fill-opacity=".3"/>
+      ${[330,344,358,372,386,400,414].map((x,i)=>path('M'+x+' '+(73+i*5.1)+'v49')).join('')}
+      <circle cx="527" cy="115" r="9" fill="#b8fa8f" stroke="none"/>
+    </g>
+    <g class="storefront">
+      <rect x="30" y="60" width="192" height="126" rx="12" fill="#f4e7d3" stroke="#f4e7d3"/>
+      <path d="M30 85H222" stroke="#c5ad92"/>
+      <path d="M43 73h1m7 0h1m7 0h1" stroke="#926546" stroke-width="5"/>
+      <g style="color:#482e23">${text(86,115,'Bean &amp; Byte',15)}${text(85,136,'Café do dia',13)}</g>
+      <rect x="44" y="147" width="79" height="20" rx="10" stroke="none" fill="#513227"/>
+      <g style="color:#fff1da">${text(83,161,'Comprar',11)}</g>
+      <circle cx="176" cy="136" r="31" fill="#d2b391" stroke="none"/>
+      <path d="M192 132q19 0 2 11" stroke="white" stroke-width="6"/>
+      <circle cx="176" cy="136" r="20" fill="#99582d" stroke="white" stroke-width="4"/>
+      <path d="M176 146q-19-15-6-16l6 4 6-4q13 1-6 16" fill="#ffe6bd" stroke="none"/>
+    </g>
+
+    <g class="build-files">
+      <rect x="28" y="65" width="196" height="117" rx="12" fill="#0e202b"/>
+      ${text(126,94,'Dockerfile',18)}
+      ${path('M49 107H203')}
+      ${text(126,129,'FROM node:24-alpine',14)}
+      ${text(126,150,'COPY coffee/ ./',14)}
+      ${text(126,171,'CMD ["node", …]',14)}
+    </g>
+    <g class="build-label">${text(430,236,'02   /   IMAGEM')}</g>
+    <g class="run-label">${text(430,236,'03   /   PORTA 8080')}</g>
+  `);
+  if(plan.route==='split'||plan.route==='fanout'){
+    const duplicate=plan.route==='fanout';
+    return wrap(`
+      ${wire('M125 126H223')}${wire('M280 126C360 126 353 43 417 43')}${wire('M280 126H417')}${wire('M280 126C360 126 353 209 417 209')}
+      <g transform="translate(79 125)"><g class="concept-node">${dot(0,0,46)}${path('M-25 0h10l6-14L0 16 8 0h17')}${text(0,74,'Cafeteria',19)}</g></g>
+      <g transform="translate(251 125)"><g class="concept-node">${dot(0,0,45)}${path('M-24-18H24L7 3V16L-7 24V3Z')}${text(0,74,'Collector',19)}</g></g>
+      <g class="concept-node destinations">${['Dynatrace','Grafana','Prometheus'].map((label,i)=>`<g transform="translate(418 ${i*83+10})"><rect width="164" height="66" rx="15" fill="#19160d"/>${text(82,26,label,19)}${text(82,50,i===2?'métricas':duplicate?'logs + traces':i===0?'traces':'logs')}</g>`).join('')}</g>
+    `);
+  }
+  const remote=key==='git'&&(plan.title.includes('deploy')||plan.title.includes('main'));
+  const icons={
+    linux:['M-36-26H36V26H-36ZM-36-14H36M-22-5l10 10-10 10M-5 15h17','M-35-20h25l7 8h38v36h-70ZM-35-4h70','M-32-19H0M-32-5H-8M-32 9H-17M-7 11L3 21 32-14'],
+    git:remote?['M-20-22V22M-6-18H6Q20-18 20-4V22M3-27-6-18 3-9','M-27-10l-12 10 12 10M27-10l12 10-12 10M-13 1l9 10L14-12','M-32-25H32V25H-32ZM-32-13H32M0 17V-5M-9 4 0-5 9 4']:['M-29-29H14L29-14V29H-29ZM-17-9H4M-17 4H16M-17 16H8','M-29-20H29V20H-29ZM-9 0H9M0-9V9M-24 27H24','M-39 0H39M-13 0a13 13 0 1 0 26 0a13 13 0 1 0-26 0'],
+    otel:['M-34-24H34V24H-34ZM-34-12H34M-26 7h12l5-12 10 22 6-10h19','M-32-25H32L8 2V18L-8 28V2ZM-22-15H22','M-34 22H34M-27 14V-4H-15V14M-6 14V-24H6V14M15 14V-12H27V14'],
+    docker:['M-29-26H29V26H-29ZM-18-12H14M-18 0H5M-18 12H10','M-32-26H32V26H-32ZM-32-12H32M-17 0l-8 7 8 7M17 0l8 7-8 7','M-30-18C-30-34 30-34 30-18V18C30 34-30 34-30 18ZM-30-18C-30-2 30-2 30-18M-30 0C-30 16 30 16 30 0']
+  };
+  const route=key==='otel'?['M150 99H250','M150 87C196 87 206 65 263 65','M150 111C196 111 206 133 263 133','M350 99H450','M337 65C394 65 404 87 450 87','M337 133C394 133 404 111 450 111']:remote?['M150 99C205 99 182 42 241 42H356C412 42 396 99 450 99','M150 99H450']:['M150 99H250','M350 99H450'];
+  return wrap(route.map(wire).join('')+plan.nodes.map(([,name,desc],i)=>{
+    const x=100+i*200;
+    return `<g transform="translate(${x} 99)"><g class="concept-node">
+      <circle r="56" opacity=".25" stroke-dasharray="2 6"/>
+      <circle r="49" fill="#0c191a"/>
+      ${path(icons[key][i])}${remote&&i===0?dot(-20,-22)+dot(-20,22)+dot(20,22):''}
+      ${text(0,93,name,21)}${text(0,120,desc,Math.min(17,292/desc.length))}
+    </g></g>`;
+  }).join(''));
+}
+function destination(p,key,name){
+  p.route=key;
+  const targets={debug:'Saída local',prometheus:'Prometheus',jaeger:'Jaeger',dynatrace:'Dynatrace',grafana:'Grafana',datadog:'Datadog',split:'Separação',fanout:'Replicação'};
+  p.title='Do checkout ao destino · '+name;
+  p.nodes=[['','Cafeteria','coffee-checkout'],['','Collector','OTLP / HTTP'],['',targets[key],key==='jaeger'?'traces':key==='prometheus'?'métricas':'traces · logs · métricas']];
+  p.captions=['O pagamento inicia o span payment.charge. Ao receber o resultado, a aplicação emite um log e soma uma tentativa ao contador.',
+  'O SDK exporta os três sinais para o receiver OTLP. O Collector agrupa os dados em lotes e segue as rotas de otel/'+key+'.yaml.',
+  ({jaeger:'Jaeger recebe o trace. Compare a duração de uma compra aprovada com a de um timeout. Os outros sinais ficam no debug.',prometheus:'Prometheus consulta as métricas expostas pelo Collector. Veja o contador subir na consulta coffee_checkout_requests_total.',split:'O trace vai para Dynatrace, o log para Grafana e a métrica para Prometheus.',fanout:'Dynatrace e Grafana recebem cópias dos logs e traces. Prometheus consulta as métricas.',debug:'O exporter debug imprime os lotes. Procure o mesmo trace ID no span e no log do pagamento.'})[key]||'O exporter envia os três sinais para '+name+'. Localize o serviço coffee-checkout e use o trace ID para encontrar o log do pagamento.'];
+}
+window.mountLessonMotion=function(root,key,title,mode,name){
+ root.disposeMotion?.();
+ if(key==='docker'&&title.startsWith('Git:'))key='git';
+ let phase=0,timer,playing=false,observer;
+ const p=planFor(key,title),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(mode)destination(p,mode,name);
+ else if(key==='otel'&&/separ|duplic|fan.out/i.test(title))p.route=/separ/i.test(title)?'split':'fanout';
+ root.className='lesson-motion';root.dataset.module=key;root.innerHTML=`<div class="motion-head"><div><span class="eyebrow">VISUALIZE O CONCEITO</span><h3>${p.title}</h3></div><span class="motion-counter"></span></div><div class="motion-scene" aria-hidden="true">${scene(key,p,title)}</div><p class="motion-caption" aria-live="polite"></p><div class="motion-controls"><button type="button" data-motion="play">Assistir explicação</button><button type="button" data-motion="next">Próximo quadro →</button><button type="button" data-motion="reset">Reiniciar</button></div>`;
+ const show=()=>{root.querySelector('.motion-counter').textContent=`0${phase+1} / 03`;root.querySelector('.motion-caption').textContent=p.captions[phase];root.dataset.phase=phase;
+ root.querySelectorAll('.concept-node').forEach((node,i)=>node.classList.toggle('lit',i<=phase));};
  const stop=()=>{clearInterval(timer);playing=false;root.classList.remove('is-playing');root.querySelector('[data-motion=play]').textContent='Assistir explicação';};
- root.onclick=e=>{const b=e.target.closest('[data-motion]');if(!b)return;const action=b.dataset.motion;if(action==='play'){if(playing){stop();return;}if(phase===2)phase=0;show();if(reduce){phase=Math.min(phase+1,2);show();return;}playing=true;root.classList.add('is-playing');b.textContent='Pausar';timer=setInterval(()=>{if(phase<2){phase++;show();}else stop();},4300);}else{stop();phase=action==='reset'?0:(phase+1)%3;show();}};show();return stop;
+ root.onclick=e=>{const b=e.target.closest('[data-motion]');if(!b)return;observer?.disconnect();const action=b.dataset.motion;if(action==='play'){if(playing){stop();return;}if(phase===2)phase=0;show();if(reduce){phase=Math.min(phase+1,2);show();return;}playing=true;root.classList.add('is-playing');b.textContent='Pausar';timer=setInterval(()=>{if(phase<2){phase++;show();}else stop();},4300);}else{stop();phase=action==='reset'?0:(phase+1)%3;show();}};
+ show();
+ root.disposeMotion=()=>{observer?.disconnect();stop();};
+ if(!reduce&&root.closest('.step-content')){
+   observer=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting&&entry.intersectionRatio>=.35)root.querySelector('[data-motion=play]').click();
+   },{threshold:.35});
+   observer.observe(root);
+ }
+ return root.disposeMotion;
 };
-if(document.querySelector('#step-description')){const section=document.createElement('section');document.querySelector('#step-description').after(section);let cleanup;const previous=window.renderWorkbench;window.renderWorkbench=function(){previous?.();cleanup?.();cleanup=window.mountLessonMotion(section,moduleKey,curriculum[moduleKey].steps[current][0]);};window.renderWorkbench();document.addEventListener('visibilitychange',()=>{if(document.hidden)cleanup?.();});}
+if(document.querySelector('#step-description')){
+ const section=document.createElement('section');
+ document.querySelector('#step-description').after(section);
+ const previous=window.renderWorkbench;
+ window.refreshDestination=(mode,name)=>window.mountLessonMotion(section,'otel','',mode,name);
+ window.renderWorkbench=function(){
+   previous?.();
+   const [title,,command]=curriculum[moduleKey].steps[current];
+   const mode=command.match(/node otel\/lab.mjs (\w+)/)?.[1];
+   window.mountLessonMotion(section,moduleKey,title,mode,title.replace(/^(Enviar métricas ao |Investigar traces no |Exportar para )/,''));
+ };
+ window.renderWorkbench();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)section.disposeMotion?.();});
+}
+const gitHome=document.querySelector('#git-home-motion');
+if(gitHome)window.mountLessonMotion(gitHome,'git','deploy');
+const dockerHome=document.querySelector('#demo-docker .course-stage');
+if(dockerHome){
+ const intro=document.createElement('section');
+ dockerHome.prepend(intro);
+ window.mountLessonMotion(intro,'docker','Imagem');
+}
 })();
