@@ -24,3 +24,7 @@ Registrar cada mudança funcional em commit próprio com este diário atualizado
 ### Registrar a origem e as decisões do SRE Lab
 
 Histórico reconstruído das solicitações e do Git. Próximo objetivo: explicar cada conceito com um exemplo visual progressivo e a evidência esperada.
+
+### Ilustrar os comandos das 20 aulas de Linux
+
+Cada aula ganhou uma definição, três quadros navegáveis, comandos e explicações vinculadas. A árvore de notas e incidente.txt mostra mkdir, touch e ls em sequência. Verificação no Chrome em 390, 768 e 1280 px e revisão visual da criação de arquivos.

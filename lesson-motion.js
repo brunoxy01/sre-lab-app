@@ -103,6 +103,26 @@ function scene(key,plan,title) {
     `);
   }
   const remote=key==='git'&&(plan.title.includes('deploy')||plan.title.includes('main'));
+  const symbols={
+    f:'M-32-22H-9L0-12H32V23H-32ZM-32-4H32',
+    d:'M-20-29H6L21-14V29H-20ZM6-29V-14H21M-11-3H11M-11 8H11M-11 19H3',
+    t:'M-33-23H33V23H-33ZM-20-10L-8 0-20 10M0 12H18',
+    l:'M-26-21H26M-26-7H12M-26 7H26M-26 21H6',
+    q:'M14 14l16 16M-25-5a20 20 0 1 0 40 0a20 20 0 1 0-40 0',
+    a:'M0-30L32 23H-32ZM0-11V5M0 14V16',
+    k:'M-23-5H23V28H-23ZM-15-5V-15a15 15 0 0 1 30 0V-5M0 7V16',
+    u:'M-12-14a12 12 0 1 0 24 0a12 12 0 1 0-24 0M-24 25a24 22 0 0 1 48 0Z',
+    b:'M0-30L29-15V15L0 30-29 15V-15ZM-29-15L0 0 29-15M0 0V30M-14-23L15-8V5',
+    s:'M-30-25H30V-4H-30ZM-30 4H30V25H-30ZM-20-15H-16M-20 14H-16',
+    h:'M-35 0H-16L-9-24 4 23 13-8 20 0H35',
+    v:'M-26 1L-7 21 29-20',
+    c:'M-26 0a26 26 0 1 0 52 0a26 26 0 1 0-52 0M0-15V0L12 8',
+    m:'M-28 23H30M-21 14V-3H-12V14M-4 14V-25H5V14M13 14V-14H22V14',
+    n:'M-30-27H-7V-7H-30ZM7-27H30V-7H7ZM-11 8H11V28H-11ZM-18-7V0H18V-7M0 0V8',
+    g:'M-16-24V24M-16 8Q16 8 16-17M-22-24a6 6 0 1 0 12 0a6 6 0 1 0-12 0M10-22a6 6 0 1 0 12 0a6 6 0 1 0-12 0',
+    p:'M-26-17H26M-26 0H26M-26 17H26M-15-24V-10M12-7V7M-4 10V24',
+    x:'M-24 0H24M0-24V24'
+  };
   const icons={
     linux:['M-36-26H36V26H-36ZM-36-14H36M-22-5l10 10-10 10M-5 15h17','M-35-20h25l7 8h38v36h-70ZM-35-4h70','M-32-19H0M-32-5H-8M-32 9H-17M-7 11L3 21 32-14'],
     git:remote?['M-20-22V22M-6-18H6Q20-18 20-4V22M3-27-6-18 3-9','M-27-10l-12 10 12 10M27-10l12 10-12 10M-13 1l9 10L14-12','M-32-25H32V25H-32ZM-32-13H32M0 17V-5M-9 4 0-5 9 4']:['M-29-29H14L29-14V29H-29ZM-17-9H4M-17 4H16M-17 16H8','M-29-20H29V20H-29ZM-9 0H9M0-9V9M-24 27H24','M-39 0H39M-13 0a13 13 0 1 0 26 0a13 13 0 1 0-26 0'],
@@ -115,8 +135,8 @@ function scene(key,plan,title) {
     return `<g transform="translate(${x} 99)"><g class="concept-node">
       <circle r="56" opacity=".25" stroke-dasharray="2 6"/>
       <circle r="49" fill="#0c191a"/>
-      ${path(icons[key][i])}${remote&&i===0?dot(-20,-22)+dot(-20,22)+dot(20,22):''}
-      ${text(0,93,name,21)}${text(0,120,desc,Math.min(17,292/desc.length))}
+      ${path(symbols[plan.art?.[i]]||icons[key][i])}${remote&&i===0?dot(-20,-22)+dot(-20,22)+dot(20,22):''}
+      ${text(0,93,name,Math.min(21,293/name.length))}${text(0,120,desc,Math.min(17,287/desc.length))}
     </g></g>`;
   }).join(''));
 }
@@ -129,18 +149,73 @@ function destination(p,key,name){
   'O SDK exporta os três sinais para o receiver OTLP. O Collector agrupa os dados em lotes e segue as rotas de otel/'+key+'.yaml.',
   ({jaeger:'Jaeger recebe o trace. Compare a duração de uma compra aprovada com a de um timeout. Os outros sinais ficam no debug.',prometheus:'Prometheus consulta as métricas expostas pelo Collector. Veja o contador subir na consulta coffee_checkout_requests_total.',split:'O trace vai para Dynatrace, o log para Grafana e a métrica para Prometheus.',fanout:'Dynatrace e Grafana recebem cópias dos logs e traces. Prometheus consulta as métricas.',debug:'O exporter debug imprime os lotes. Procure o mesmo trace ID no span e no log do pagamento.'})[key]||'O exporter envia os três sinais para '+name+'. Localize o serviço coffee-checkout e use o trace ID para encontrar o log do pagamento.'];
 }
-window.mountLessonMotion=function(root,key,title,mode,name){
+function folderScene(){
+ const folder='<path d="M0 0h15l6 6h24v27H0Z" fill="#23381c"/><path d="M0 11h45"/>';
+ return `<svg viewBox="0 0 600 250" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
+  <path d="M64 73v46h36" opacity=".5"/>
+  <g transform="translate(42 34)">${folder}</g>
+  <text x="103" y="60" font-size="21" stroke="none" fill="#fff">~/</text>
+  <g transform="translate(104 100)" class="tree-stage">${folder}<text x="61" y="26" stroke="none" fill="currentColor" font-size="22">notas/</text></g>
+  <g class="file-stage">
+   <path d="M126 141v48h36" opacity=".5"/>
+   <path d="M170 167h23l12 12v31h-35Z" fill="#22321f"/><path d="M193 167v13h12m-27 9h18m-18 9h10"/>
+   <text x="221" y="199" font-size="22" fill="white" stroke="none">incidente.txt</text>
+  </g>
+  <g class="result-stage">
+   <rect x="331" y="27" width="244" height="109" rx="13" fill="#0d1a11"/>
+   <text x="351" y="64" font-size="19" stroke="none" fill="#fff">$ ls ~/notas</text>
+   <text x="351" y="105" font-size="20" stroke="none" fill="currentColor">incidente.txt</text>
+   <path d="M471 137v53h-95m7-7-7 7 7 7" stroke-dasharray="5 6"/>
+  </g>
+ </svg>`;
+}
+function commandFrames(command,key,index){
+ const lines=command.split('\n');
+ if(lines.length===1)return Array(3).fill(command);
+ if(key==='otel'&&index===5)return [lines.slice(0,4),lines.slice(4,8),lines.slice(8)].map(group=>group.join('\n'));
+ const groups={
+  linux:{2:[1,2],4:[1,2],9:[1,1],19:[1,3]},
+  docker:{6:[2,3]},
+  git:{1:[0,1],4:[0,1],6:[0,1],13:[0,1],17:[2,4],19:[0,1],21:[2,4]},
+  otel:{3:[1,2]}
+ };
+ const [a,b]=groups[key]?.[index]||[1,2];
+ return [lines.slice(0,a),lines.slice(a,b),lines.slice(b)].map((group,i)=>group.join('\n')||lines[i===0?0:lines.length-1]);
+}
+window.mountLessonMotion=function(root,key,title,mode,name,lesson){
+ const story=lesson&&window.lessonStories?.[key]?.[lesson.index];
+ const commands=story&&commandFrames(lesson.command,key,lesson.index);
+ const tree=story&&key==='linux'&&lesson.index===3;
+
  root.disposeMotion?.();
  if(key==='docker'&&title.startsWith('Git:'))key='git';
  let phase=0,timer,playing=false,observer;
  const p=planFor(key,title),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(mode)destination(p,mode,name);
  else if(key==='otel'&&/separ|duplic|fan.out/i.test(title))p.route=/separ/i.test(title)?'split':'fanout';
- root.className='lesson-motion';root.dataset.module=key;root.innerHTML=`<div class="motion-head"><div><span class="eyebrow">VISUALIZE O CONCEITO</span><h3>${p.title}</h3></div><span class="motion-counter"></span></div><div class="motion-scene" aria-hidden="true">${scene(key,p,title)}</div><p class="motion-caption" aria-live="polite"></p><div class="motion-controls"><button type="button" data-motion="play">Assistir explicação</button><button type="button" data-motion="next">Próximo quadro →</button><button type="button" data-motion="reset">Reiniciar</button></div>`;
- const show=()=>{root.querySelector('.motion-counter').textContent=`0${phase+1} / 03`;root.querySelector('.motion-caption').textContent=p.captions[phase];root.dataset.phase=phase;
+ if(story){
+   p.art=story.art;
+   p.title=story.heading;
+   p.nodes=story.frames.map(([label,note])=>['',label,note]);
+   p.captions=story.frames.map(frame=>frame[2]);
+ }
+ root.className='lesson-motion';root.dataset.module=key;root.innerHTML=`<div class="motion-head"><div><span class="eyebrow">VISUALIZE O CONCEITO</span><h3>${p.title}</h3></div><span class="motion-counter"></span></div><div class="motion-scene" aria-hidden="true">${tree?folderScene():scene(key,p,title)}</div><p class="motion-caption" aria-live="polite"></p><div class="motion-controls"><button type="button" data-motion="play">Assistir explicação</button><button type="button" data-motion="next">Próximo quadro →</button><button type="button" data-motion="reset">Reiniciar</button></div>`;
+ const caption=root.querySelector('.motion-caption');
+ if(story){
+   if(story.definition){const intro=document.createElement('p');intro.className='story-intro';intro.textContent=story.definition;root.querySelector('.motion-head').after(intro);}
+   caption.insertAdjacentHTML('beforebegin','<div class="story-tabs">'+story.frames.map(([label],i)=>`<button type="button" data-motion="jump" data-index="${i}"><small>0${i+1}</small> ${label}</button>`).join('')+'</div><pre class="story-command"></pre>');
+ }
+ const show=()=>{
+ if(story){
+   root.querySelectorAll('[data-motion=jump]').forEach((b,i)=>b.setAttribute('aria-pressed',String(phase===i)));
+   const line=root.querySelector('.story-command');
+   line.textContent=commands[phase];
+   if(!reduce)for(const el of [line,caption])el.animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:350});
+ }
+ root.querySelector('.motion-counter').textContent=`0${phase+1} / 03`;root.querySelector('.motion-caption').textContent=p.captions[phase];root.dataset.phase=phase;
  root.querySelectorAll('.concept-node').forEach((node,i)=>node.classList.toggle('lit',i<=phase));};
  const stop=()=>{clearInterval(timer);playing=false;root.classList.remove('is-playing');root.querySelector('[data-motion=play]').textContent='Assistir explicação';};
- root.onclick=e=>{const b=e.target.closest('[data-motion]');if(!b)return;observer?.disconnect();const action=b.dataset.motion;if(action==='play'){if(playing){stop();return;}if(phase===2)phase=0;show();if(reduce){phase=Math.min(phase+1,2);show();return;}playing=true;root.classList.add('is-playing');b.textContent='Pausar';timer=setInterval(()=>{if(phase<2){phase++;show();}else stop();},4300);}else{stop();phase=action==='reset'?0:(phase+1)%3;show();}};
+ root.onclick=e=>{const b=e.target.closest('[data-motion]');if(!b)return;observer?.disconnect();const action=b.dataset.motion;if(action==='play'){if(playing){stop();return;}if(phase===2)phase=0;show();if(reduce){phase=Math.min(phase+1,2);show();return;}playing=true;root.classList.add('is-playing');b.textContent='Pausar';timer=setInterval(()=>{if(phase<2){phase++;show();}else stop();},story?8000:4300);}else{stop();phase=action==='jump'?Number(b.dataset.index):action==='reset'?0:(phase+1)%3;show();}};
  show();
  root.disposeMotion=()=>{observer?.disconnect();stop();};
  if(!reduce&&root.closest('.step-content')){
@@ -160,7 +235,7 @@ if(document.querySelector('#step-description')){
    previous?.();
    const [title,,command]=curriculum[moduleKey].steps[current];
    const mode=command.match(/node otel\/lab.mjs (\w+)/)?.[1];
-   window.mountLessonMotion(section,moduleKey,title,mode,title.replace(/^(Enviar métricas ao |Investigar traces no |Exportar para )/,''));
+   window.mountLessonMotion(section,moduleKey,title,mode,title.replace(/^(Enviar métricas ao |Investigar traces no |Exportar para )/,''),{index:current,command});
  };
  window.renderWorkbench();
  document.addEventListener('visibilitychange',()=>{if(document.hidden)section.disposeMotion?.();});

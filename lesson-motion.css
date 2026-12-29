@@ -45,3 +45,18 @@
 .lesson-motion:not([data-phase="0"]) .build-files{opacity:1;transform:none;transition-delay:.5s}
 .concept-node.destinations{transform:none}
 .motion-scene text{font-family:system-ui,sans-serif}
+
+.story-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.story-tabs button{background:transparent;border:0;border-bottom:2px solid #394439;color:#c3ccbe;padding:12px 4px;font-size:.95rem;line-height:1.4;cursor:pointer;overflow-wrap:anywhere;transition:color .3s,border-color .3s}
+.story-tabs button:hover,.story-tabs button[aria-pressed=true]{border-color:var(--motion-color);color:var(--motion-color);background:color-mix(in srgb,var(--motion-color) 6%,transparent)}
+.story-tabs small{font:12px monospace;margin-right:5px}
+.lesson-motion .story-command{border:0;border-radius:9px;background:#060b09;color:var(--motion-color);font:14px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;margin:18px 0}
+.tree-stage{animation:tree-in .7s ease-out}
+.file-stage,.result-stage{transition:opacity .7s,transform .7s}
+[data-phase="0"] .file-stage,.lesson-motion:not([data-phase="2"]) .result-stage{opacity:0;transform:translateY(-15px)}
+@keyframes tree-in{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){.story-tabs small{display:block;margin:0 0 5px}.lesson-motion .story-command{font-size:12px}}
+
+.lesson-motion .story-intro{font-size:1rem;line-height:1.7;color:#dbe5db;margin:10px 0 20px}
+.concept-node.lit path{stroke-dasharray:500;animation:draw-symbol 1.25s ease-out both}
+@keyframes draw-symbol{from{stroke-dashoffset:500}to{stroke-dashoffset:0}}
