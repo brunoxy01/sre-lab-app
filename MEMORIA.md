@@ -56,3 +56,7 @@ Dez aulas de OpenTelemetry usam um pedido simulado com três serviços. A linha 
 ### Desenhar métricas, lotes e rotas do Collector nas aulas de observabilidade
 
 Adicionados gráficos de carga, amostras de memória e disco, YAML com foco no recuo, lotes e rotas por sinal. A seleção de destino também abre a cena da aula correspondente. Os gráficos são exemplos didáticos. Verificação em três larguras no Chrome.
+
+### Animar no Linux os arquivos, permissões, filtros, pacotes e a rede
+
+As cenas de Linux exibem exemplos visuais de navegação, seleção de linhas, grupos de acesso, consultas e andamento do APT. As telas representam cenários didáticos e não leem o estado atual do terminal. Controles e larguras testados no Chrome.

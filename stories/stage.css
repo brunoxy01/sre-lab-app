@@ -37,3 +37,8 @@
 @keyframes duration{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
 @keyframes elapsed{0%{opacity:0}5%,95%{opacity:.8}100%{opacity:0;transform:translateX(347px)}}
 @media(max-width:550px){.span-tools button{font-size:13px;padding:9px 8px}}
+
+.is-playing .meter-fill{animation:viz-grow 5s both;transform-box:fill-box;transform-origin:left}
+.is-playing[data-phase="0"] :is(.meter-1,.meter-2),.is-playing[data-phase="1"] .meter-2{animation:none}
+.is-playing .tree-stage path,.is-playing[data-phase="1"] .file-stage path,.is-playing[data-phase="2"] .result-stage path{stroke-dasharray:230;animation:draw-tree 4s ease-in-out infinite}
+@keyframes draw-tree{0%{stroke-dashoffset:230}55%,100%{stroke-dashoffset:0}}
