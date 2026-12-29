@@ -1,0 +1,26 @@
+# Memória do SRE Lab
+
+## Ideia e decisões
+
+Plataforma prática em português para quem opera sistemas. A ideia surgiu como complemento ao curso Formação OpenTelemetry da Udemy. O objetivo é praticar incidentes em uma loja fictícia, acertar os comandos e interpretar evidências. O ensino de observabilidade se concentra na instrumentação aberta e na entrega dos sinais. As telas e os produtos dos fornecedores são destinos de prática. Antes de monetizar, revisar as restrições profissionais e de compliance mencionadas pelo autor.
+
+A visão comercial inclui licenças por tempo de acesso, portal, avaliação, badges por módulo e compartilhamento verificável. Hoje login e checkout da plataforma são ilustrativos. O progresso fica no navegador. Autenticação real, cobrança, certificação verificável, Credly e implantação de produção continuam pendentes. Depoimentos ilustrativos precisam ser substituídos por relatos autorizados antes da divulgação comercial.
+
+A home escura usa a marca S/, textos animados, topologia, cartões por tecnologia e rotação de badges. O portal permite escolher módulos sem bloqueio e retomar etapas. O terminal local simula comandos. A cafeteria Bean & Byte permite investigar compras fictícias e falhas controladas. A prática real opcional usa a conta GitHub do aluno para evitar uma frota própria de máquinas.
+
+## Marcos anteriores no Git
+
+- 79904ba — cafeteria, Docker e jornada de Codespaces.
+- d805dda e fe71c5a — distribuições apenas na introdução, explicações de Linux por exercício.
+- dfef3d5 — Git & GitHub substituiu a trilha de SRE. O nome da plataforma foi mantido.
+- c3ebcb6 — SDK Node, Collector, configurações de exportação e exemplos de CI e Pages para o fork do aluno.
+- cb3049d — oito cenários de telemetria, totalizando 40 etapas de OpenTelemetry.
+- 4101a38 — cenas SVG com controles e movimento reduzido. Total de 101 etapas entre Linux (20), Docker (17), OpenTelemetry (40) e Git (24). O teste local verificou os três sinais via receptor HTTP. Falta validar os containers em Codespaces e a ingestão externa.
+
+## Continuidade
+
+Registrar cada mudança funcional em commit próprio com este diário atualizado e enviar ao GitHub. Consultar git log -- MEMORIA.md para saber a revisão de cada entrada. Não registrar segredos nem credenciais. O README contém os comandos de execução e os limites técnicos.
+
+### Registrar a origem e as decisões do SRE Lab
+
+Histórico reconstruído das solicitações e do Git. Próximo objetivo: explicar cada conceito com um exemplo visual progressivo e a evidência esperada.
