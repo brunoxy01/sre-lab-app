@@ -28,3 +28,7 @@ Histórico reconstruído das solicitações e do Git. Próximo objetivo: explica
 ### Ilustrar os comandos das 20 aulas de Linux
 
 Cada aula ganhou uma definição, três quadros navegáveis, comandos e explicações vinculadas. A árvore de notas e incidente.txt mostra mkdir, touch e ls em sequência. Verificação no Chrome em 390, 768 e 1280 px e revisão visual da criação de arquivos.
+
+### Explicar as 24 aulas de Git com analogias e animar o snapshot
+
+As etapas 7 e 8 mostram a foto original no índice e no commit enquanto outra edição fica na árvore de trabalho. Os demais roteiros cobrem do Git local à reversão de uma entrega. Teste em três larguras e inspeção da ilustração no Chrome.

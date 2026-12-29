@@ -149,6 +149,22 @@ function destination(p,key,name){
   'O SDK exporta os três sinais para o receiver OTLP. O Collector agrupa os dados em lotes e segue as rotas de otel/'+key+'.yaml.',
   ({jaeger:'Jaeger recebe o trace. Compare a duração de uma compra aprovada com a de um timeout. Os outros sinais ficam no debug.',prometheus:'Prometheus consulta as métricas expostas pelo Collector. Veja o contador subir na consulta coffee_checkout_requests_total.',split:'O trace vai para Dynatrace, o log para Grafana e a métrica para Prometheus.',fanout:'Dynatrace e Grafana recebem cópias dos logs e traces. Prometheus consulta as métricas.',debug:'O exporter debug imprime os lotes. Procure o mesmo trace ID no span e no log do pagamento.'})[key]||'O exporter envia os três sinais para '+name+'. Localize o serviço coffee-checkout e use o trace ID para encontrar o log do pagamento.'];
 }
+function snapshotScene(){
+ const card=(label,color)=>`<rect width="160" height="140" rx="6" fill="#eee9df"/>
+   <rect x="9" y="9" width="142" height="94" rx="2" fill="${color}"/>
+   <path d="M56 45h51v19a25 19 0 0 1-51 0ZM107 52q29 0 0 18" fill="#fff7de" stroke="#fff7de" stroke-width="5"/>
+   <path d="M73 36q-6-5 0-13M88 36q-6-5 0-13" fill="none" stroke="#fff7de" stroke-width="3"/>
+   <text x="80" y="127" font-size="16" fill="#302331">${label}</text>`;
+ return `<svg viewBox="0 0 600 235" text-anchor="middle" fill="currentColor">
+ <g font-size="18"><text x="101" y="28">Arquivo</text><text x="300" y="28">Índice</text><text x="499" y="28">Commit</text></g>
+ <g stroke="currentColor" fill="none" stroke-dasharray="5 6">
+ <rect x="220" y="48" width="160" height="140" rx="8"/><rect x="419" y="48" width="160" height="140" rx="8"/></g>
+ <g transform="translate(21 48)">${card('Café · v1','#745238')}<g class="photo-retouch">${card('Café · v2','#3b7064')}</g></g>
+ <g class="photo-index">${card('Café · v1','#745238')}</g>
+ <g class="photo-commit">${card('Café · v1','#745238')}</g>
+ <g font-size="16"><text x="101" y="218" class="photo-retouch">Edição posterior</text><text x="300" y="218">git add</text><text x="499" y="218">git commit</text></g>
+ </svg>`;
+}
 function folderScene(){
  const folder='<path d="M0 0h15l6 6h24v27H0Z" fill="#23381c"/><path d="M0 11h45"/>';
  return `<svg viewBox="0 0 600 250" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
@@ -185,6 +201,7 @@ function commandFrames(command,key,index){
 window.mountLessonMotion=function(root,key,title,mode,name,lesson){
  const story=lesson&&window.lessonStories?.[key]?.[lesson.index];
  const commands=story&&commandFrames(lesson.command,key,lesson.index);
+ const photo=story&&key==='git'&&[6,7].includes(lesson.index);
  const tree=story&&key==='linux'&&lesson.index===3;
 
  root.disposeMotion?.();
@@ -199,7 +216,7 @@ window.mountLessonMotion=function(root,key,title,mode,name,lesson){
    p.nodes=story.frames.map(([label,note])=>['',label,note]);
    p.captions=story.frames.map(frame=>frame[2]);
  }
- root.className='lesson-motion';root.dataset.module=key;root.innerHTML=`<div class="motion-head"><div><span class="eyebrow">VISUALIZE O CONCEITO</span><h3>${p.title}</h3></div><span class="motion-counter"></span></div><div class="motion-scene" aria-hidden="true">${tree?folderScene():scene(key,p,title)}</div><p class="motion-caption" aria-live="polite"></p><div class="motion-controls"><button type="button" data-motion="play">Assistir explicação</button><button type="button" data-motion="next">Próximo quadro →</button><button type="button" data-motion="reset">Reiniciar</button></div>`;
+ root.className='lesson-motion';root.dataset.module=key;root.innerHTML=`<div class="motion-head"><div><span class="eyebrow">VISUALIZE O CONCEITO</span><h3>${p.title}</h3></div><span class="motion-counter"></span></div><div class="motion-scene" aria-hidden="true">${photo?snapshotScene():tree?folderScene():scene(key,p,title)}</div><p class="motion-caption" aria-live="polite"></p><div class="motion-controls"><button type="button" data-motion="play">Assistir explicação</button><button type="button" data-motion="next">Próximo quadro →</button><button type="button" data-motion="reset">Reiniciar</button></div>`;
  const caption=root.querySelector('.motion-caption');
  if(story){
    if(story.definition){const intro=document.createElement('p');intro.className='story-intro';intro.textContent=story.definition;root.querySelector('.motion-head').after(intro);}

@@ -60,3 +60,10 @@
 .lesson-motion .story-intro{font-size:1rem;line-height:1.7;color:#dbe5db;margin:10px 0 20px}
 .concept-node.lit path{stroke-dasharray:500;animation:draw-symbol 1.25s ease-out both}
 @keyframes draw-symbol{from{stroke-dashoffset:500}to{stroke-dashoffset:0}}
+
+.photo-index,.photo-commit,.photo-retouch{opacity:0;transition:opacity .5s,transform 1s cubic-bezier(.2,.7,.25,1)}
+.photo-index{transform:translate(21px,48px) rotate(-6deg)}
+.photo-commit{transform:translate(220px,48px)}
+[data-phase="1"] .photo-index,[data-phase="2"] .photo-index{opacity:1;transform:translate(220px,48px)}
+[data-phase="2"] .photo-retouch{opacity:1}
+[data-phase="2"] .photo-commit{opacity:1;transform:translate(419px,48px);transition-delay:.5s}
