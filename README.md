@@ -1,6 +1,6 @@
 # SRE Lab
 
-Plataforma de aprendizado prático em português para Linux, Docker, OpenTelemetry e SRE. Este repositório contém o **protótipo de frontend**, atividades simuladas e a aplicação didática Bean & Byte com um servidor Node.js executável em Docker.
+Plataforma de aprendizado prático em português para Linux, Docker, OpenTelemetry e Git & GitHub. Este repositório contém o **protótipo de frontend**, atividades simuladas e a aplicação didática Bean & Byte com um servidor Node.js executável em Docker.
 
 ## Executar localmente
 
@@ -24,7 +24,7 @@ O parser YAML usado pelo navegador está incluído em `assets/vendor/`. A instal
 | Linux Foundations | 20 | Navegação, arquivos, permissões, logs, processos, serviços e investigação |
 | Container Essentials | 17 | Imagens, containers, volumes, Compose, registry, Git e e-commerce |
 | OpenTelemetry | 32 | Sinais, SDKs, Collector, YAML, métricas de infraestrutura e roteamento |
-| Reliability Foundations | 8 | SLIs, SLOs, orçamento de erro e resposta a incidentes |
+| Git & GitHub | 24 | Branches, commits, revisão, CI, deploy e reversão |
 
 - Home responsiva com animações, topologia interativa e badges próprias.
 - Login ilustrativo e portal com perfil, retomada das atividades e coleção de conquistas.
@@ -45,7 +45,7 @@ O parser YAML usado pelo navegador está incluído em `assets/vendor/`. A instal
 | `/laboratorio.html?modulo=linux` | Atividades de Linux |
 | `/laboratorio.html?modulo=docker` | Atividades de Docker |
 | `/laboratorio.html?modulo=otel` | Atividades de OpenTelemetry |
-| `/laboratorio.html?modulo=sre` | Atividades de SRE |
+| `/laboratorio.html?modulo=git` | Atividades de Git & GitHub |
 | `/checkout.html` | Simulação de assinatura |
 
 ## Estrutura
@@ -143,3 +143,25 @@ Docker oferece apresentação da cafeteria, oito conceitos com documentação of
 No Linux, `sudo apt update` mostra uma sequência progressiva de consulta aos repositórios, índices e dependências. Registra a atualização dos índices localmente, sem instalar pacotes. `sudo apt upgrade` tem uma simulação separada de instalação; `apt list --upgradable` lista os três pacotes ilustrativos. A explicação final diferencia as operações. Navegar para outra etapa cancela o playback e libera o terminal. Preferência por movimento reduzido é respeitada.
 
 Todos os módulos compartilham espaçamento ampliado entre parágrafos, itens de listas, blocos de comando, referências, botões e painéis expansíveis, inclusive no celular.
+
+## Git & GitHub
+
+Use um fork pessoal. Os modelos em examples/github ficam inativos até serem copiados para .github/workflows no fork. Coffee CI testa a cafeteria. Publicar cafeteria exige a configuração do Pages com GitHub Actions e disparo manual em main. Publica apenas arquivos estáticos e checkout simulado.
+
+## OpenTelemetry no Codespaces
+
+Use um Codespace separado ou pare o Compose anterior com `docker compose down` para liberar a porta 8080. Mantenha as portas privadas. Execute `node otel/lab.mjs debug`, abra 8080, simule uma compra e uma falha e confira `docker logs sre-coffee-otel-collector-1`. O SDK Node envia os três sinais via OTLP HTTP. Aguarde alguns segundos para os lotes.
+
+Troque debug pelo nome do destino. Cada troca recria os serviços do projeto sre-coffee-otel. Configure segredos somente no Codespaces do repositório e reinicie o ambiente. Use dados fictícios. Os destinos externos podem cobrar pela ingestão.
+
+| Modo | Destino e configuração |
+| --- | --- |
+| prometheus | Métricas locais na porta 9090. Consulte coffee_checkout_requests_total. |
+| jaeger | Traces locais na porta 16686. Procure coffee-checkout. |
+| datadog | DD_SITE e DD_API_KEY |
+| dynatrace | DT_OTLP_ENDPOINT base HTTPS e DT_PLATFORM_TOKEN com permissões de ingestão |
+| grafana | GRAFANA_OTLP_ENDPOINT base HTTPS e GRAFANA_OTLP_AUTH com o valor Base64 após Basic |
+| split | Traces em Dynatrace, logs em Grafana e métricas em Prometheus |
+| fanout | Traces e logs nos dois destinos e métricas em Prometheus |
+
+Para split e fanout configure os segredos dos dois serviços. Encerre com `node otel/lab.mjs down` e pare o Codespace. Para testar o SDK sem conta externa, use `npm ci --prefix coffee` e `node verify-otel.mjs`. Para regenerar os YAML a partir do editor, execute `npm ci` e `node otel/models.mjs`.

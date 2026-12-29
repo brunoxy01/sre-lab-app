@@ -2,11 +2,13 @@
   "name": "SRE Lab — Coffee workshop",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
   "features": {"ghcr.io/devcontainers/features/docker-in-docker:2": {}},
-  "forwardPorts": [3000, 8080],
+  "forwardPorts": [3000, 8080, 9090, 16686],
   "portsAttributes": {
+    "9090": {"label":"Prometheus"},
+    "16686": {"label":"Jaeger"},
     "3000": {"label": "SRE Lab", "onAutoForward": "notify"},
     "8080": {"label": "Bean & Byte", "onAutoForward": "notify"}
   },
-  "postCreateCommand": "npm ci",
+  "postCreateCommand": "npm ci && npm ci --prefix coffee",
   "remoteUser": "node"
 }

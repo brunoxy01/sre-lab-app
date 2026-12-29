@@ -1,5 +1,7 @@
 FROM node:24-alpine
 WORKDIR /app
+COPY coffee/package*.json ./
+RUN npm ci --omit=dev --ignore-scripts
 COPY --chown=node:node coffee/ ./
 USER node
 ENV HOST=0.0.0.0 PORT=8080
