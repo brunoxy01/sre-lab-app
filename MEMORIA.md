@@ -52,3 +52,7 @@ As 20 etapas de Linux conectam o conceito a uma situação cotidiana. Barras ani
 ### Animar o caminho da requisição e permitir a inspeção dos spans
 
 Dez aulas de OpenTelemetry usam um pedido simulado com três serviços. A linha do tempo mostra duração e sobreposição. O modo de propagação mostra trace ID, span ID e pai. O aluno alterna compra e timeout ou seleciona um span. Testados os dois resultados no desktop e celular.
+
+### Desenhar métricas, lotes e rotas do Collector nas aulas de observabilidade
+
+Adicionados gráficos de carga, amostras de memória e disco, YAML com foco no recuo, lotes e rotas por sinal. A seleção de destino também abre a cena da aula correspondente. Os gráficos são exemplos didáticos. Verificação em três larguras no Chrome.

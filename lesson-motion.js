@@ -279,7 +279,11 @@ if(document.querySelector('#step-description')){
  const section=document.createElement('section');
  document.querySelector('#step-description').after(section);
  const previous=window.renderWorkbench;
- window.refreshDestination=(mode,name)=>window.mountLessonMotion(section,'otel','',mode,name);
+ window.refreshDestination=(mode,name)=>{
+   const index=curriculum.otel.steps.findIndex(step=>step[2]==='node otel/lab.mjs '+mode);
+   const lesson=index<0?null:{index,course:'otel',command:curriculum.otel.steps[index][2]};
+   window.mountLessonMotion(section,'otel','',mode,name,lesson);
+ };
  window.renderWorkbench=function(){
    previous?.();
    const [title,,command]=curriculum[moduleKey].steps[current];

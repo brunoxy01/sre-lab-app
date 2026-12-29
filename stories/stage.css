@@ -1,7 +1,7 @@
 .motion-scene .viz{font-family:ui-monospace,Consolas,monospace;overflow:hidden}
 .viz [class^=viz-]{transform-box:fill-box;transform-origin:center;animation-delay:var(--delay,0s)}
 .viz .viz-grow{transform-origin:left center}
-.viz .viz-travel path{stroke-dasharray:15 380;stroke-dashoffset:-65}
+.viz .viz-travel path{stroke-dasharray:14 60;stroke-dashoffset:-26}
 .is-playing .viz .viz-travel path{animation:viz-flow 2.7s linear infinite}
 .is-playing .viz .viz-grow{animation:viz-grow 5s var(--delay) ease-in-out infinite backwards}
 .is-playing .viz .viz-rise{animation:viz-rise 5s var(--delay) ease-in-out infinite backwards}
@@ -9,7 +9,7 @@
 .is-playing .viz .viz-sweep{animation:viz-sweep 4s var(--delay) ease-in-out infinite}
 .is-playing .viz .viz-packet{animation:viz-packet 4s var(--delay) ease-in-out infinite}
 .is-playing .viz .viz-breathe{animation:viz-breathe 2.2s var(--delay) ease-in-out infinite}
-@keyframes viz-flow{to{stroke-dashoffset:-460}}
+@keyframes viz-flow{to{stroke-dashoffset:-174}}
 @keyframes viz-grow{0%{transform:scaleX(.02)}32%,92%{transform:scaleX(1)}100%{opacity:.2}}
 @keyframes viz-rise{0%,100%{opacity:.3;transform:translateY(5px)}14%,94%{opacity:1;transform:none}}
 @keyframes viz-pop{0%,100%{opacity:.15;transform:scale(.75)}25%,92%{opacity:1;transform:scale(1)}}
