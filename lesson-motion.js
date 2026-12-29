@@ -149,6 +149,15 @@ function destination(p,key,name){
   'O SDK exporta os três sinais para o receiver OTLP. O Collector agrupa os dados em lotes e segue as rotas de otel/'+key+'.yaml.',
   ({jaeger:'Jaeger recebe o trace. Compare a duração de uma compra aprovada com a de um timeout. Os outros sinais ficam no debug.',prometheus:'Prometheus consulta as métricas expostas pelo Collector. Veja o contador subir na consulta coffee_checkout_requests_total.',split:'O trace vai para Dynatrace, o log para Grafana e a métrica para Prometheus.',fanout:'Dynatrace e Grafana recebem cópias dos logs e traces. Prometheus consulta as métricas.',debug:'O exporter debug imprime os lotes. Procure o mesmo trace ID no span e no log do pagamento.'})[key]||'O exporter envia os três sinais para '+name+'. Localize o serviço coffee-checkout e use o trace ID para encontrar o log do pagamento.'];
 }
+function dockerfileScene(){
+ return `<svg viewBox="0 0 600 260" font-size="17" fill="currentColor">
+ <rect x="13" y="22" width="327" height="214" rx="12" fill="#0d1920" stroke="#3f6578"/>
+ <text x="33" y="53">coffee/Dockerfile · trechos</text>
+ <path d="M14 70H340" stroke="#3f6578"/>
+ ${['FROM node:24-alpine','COPY coffee/package*.json ./','RUN npm ci …','COPY … coffee/ ./','CMD ["node", "server.mjs"]'].map((line,i)=>`<text class="recipe-line line-${[0,1,1,1,2][i]}" x="29" y="${99+i*29}" font-size="16" style="font-family:monospace">${line}</text>`).join('')}
+ ${['Node + Alpine','Pacotes','Cafeteria'].map((line,i)=>`<g class="recipe-layer layer-${i}"><path d="M368 ${183-42*i}h207v38H368Z" fill="#15374b" stroke="currentColor"/><text x="472" y="${208-42*i}" text-anchor="middle">${line}</text></g>`).join('')}
+ <g class="result-stage"><text x="472" y="42" text-anchor="middle">bean-byte:v1</text><text x="472" y="73" text-anchor="middle" fill="#c7eec1">▷ node server.mjs</text></g></svg>`;
+}
 function snapshotScene(){
  const card=(label,color)=>`<rect width="160" height="140" rx="6" fill="#eee9df"/>
    <rect x="9" y="9" width="142" height="94" rx="2" fill="${color}"/>
@@ -201,6 +210,7 @@ function commandFrames(command,key,index){
 window.mountLessonMotion=function(root,key,title,mode,name,lesson){
  const story=lesson&&window.lessonStories?.[key]?.[lesson.index];
  const commands=story&&commandFrames(lesson.command,key,lesson.index);
+ const recipe=story&&key==='docker'&&lesson.index===2;
  const photo=story&&key==='git'&&[6,7].includes(lesson.index);
  const tree=story&&key==='linux'&&lesson.index===3;
 
@@ -212,11 +222,12 @@ window.mountLessonMotion=function(root,key,title,mode,name,lesson){
  else if(key==='otel'&&/separ|duplic|fan.out/i.test(title))p.route=/separ/i.test(title)?'split':'fanout';
  if(story){
    p.art=story.art;
+   p.package=key==='docker'&&[1,3].includes(lesson.index);
    p.title=story.heading;
    p.nodes=story.frames.map(([label,note])=>['',label,note]);
    p.captions=story.frames.map(frame=>frame[2]);
  }
- root.className='lesson-motion';root.dataset.module=key;root.innerHTML=`<div class="motion-head"><div><span class="eyebrow">VISUALIZE O CONCEITO</span><h3>${p.title}</h3></div><span class="motion-counter"></span></div><div class="motion-scene" aria-hidden="true">${photo?snapshotScene():tree?folderScene():scene(key,p,title)}</div><p class="motion-caption" aria-live="polite"></p><div class="motion-controls"><button type="button" data-motion="play">Assistir explicação</button><button type="button" data-motion="next">Próximo quadro →</button><button type="button" data-motion="reset">Reiniciar</button></div>`;
+ root.className='lesson-motion';root.dataset.module=key;root.innerHTML=`<div class="motion-head"><div><span class="eyebrow">VISUALIZE O CONCEITO</span><h3>${p.title}</h3></div><span class="motion-counter"></span></div><div class="motion-scene" aria-hidden="true">${recipe?dockerfileScene():photo?snapshotScene():tree?folderScene():scene(key,p,title)}</div><p class="motion-caption" aria-live="polite"></p><div class="motion-controls"><button type="button" data-motion="play">Assistir explicação</button><button type="button" data-motion="next">Próximo quadro →</button><button type="button" data-motion="reset">Reiniciar</button></div>`;
  const caption=root.querySelector('.motion-caption');
  if(story){
    if(story.definition){const intro=document.createElement('p');intro.className='story-intro';intro.textContent=story.definition;root.querySelector('.motion-head').after(intro);}

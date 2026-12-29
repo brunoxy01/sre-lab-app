@@ -67,3 +67,9 @@
 [data-phase="1"] .photo-index,[data-phase="2"] .photo-index{opacity:1;transform:translate(220px,48px)}
 [data-phase="2"] .photo-retouch{opacity:1}
 [data-phase="2"] .photo-commit{opacity:1;transform:translate(419px,48px);transition-delay:.5s}
+
+.recipe-layer,.recipe-line{transition:opacity .6s,transform .8s}
+.recipe-line{opacity:.48}
+[data-phase="0"] .line-0,[data-phase="1"] .line-1,[data-phase="2"] .line-2{opacity:1;fill:white}
+[data-phase="0"] .recipe-layer:not(.layer-0){transform:translateY(-48px);opacity:0}
+.layer-2{transition-delay:.38s}

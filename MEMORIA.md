@@ -32,3 +32,7 @@ Cada aula ganhou uma definição, três quadros navegáveis, comandos e explica�
 ### Explicar as 24 aulas de Git com analogias e animar o snapshot
 
 As etapas 7 e 8 mostram a foto original no índice e no commit enquanto outra edição fica na árvore de trabalho. Os demais roteiros cobrem do Git local à reversão de uma entrega. Teste em três larguras e inspeção da ilustração no Chrome.
+
+### Mostrar o Dockerfile em camadas e ilustrar as 17 etapas de Docker
+
+A receita do Dockerfile liga FROM, COPY, RUN e CMD à imagem da cafeteria. Uma cena separada ilustra o container em execução. Incluídas analogias por aula e conferidos os controles no Chrome em três larguras.
