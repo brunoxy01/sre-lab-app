@@ -263,8 +263,43 @@ window.mountLessonMotion=function(root,key,title,mode,name,lesson){
  }
  root.querySelector('.motion-counter').textContent=`0${phase+1} / 03`;root.querySelector('.motion-caption').textContent=p.captions[phase];root.dataset.phase=phase;
  root.querySelectorAll('.concept-node').forEach((node,i)=>node.classList.toggle('lit',i<=phase));};
- const stop=()=>{clearInterval(timer);playing=false;root.classList.remove('is-playing');root.querySelector('[data-motion=play]').textContent='Assistir explicação';};
- root.onclick=e=>{const b=e.target.closest('[data-motion]');if(!b)return;observer?.disconnect();const action=b.dataset.motion;if(action==='play'){if(playing){stop();return;}if(phase===2)phase=0;show();if(reduce){phase=Math.min(phase+1,2);show();return;}playing=true;root.classList.add('is-playing');b.textContent='Pausar';timer=setInterval(()=>{if(phase<2){phase++;show();}else stop();},story?8000:4300);}else{stop();phase=action==='jump'?Number(b.dataset.index):action==='reset'?0:(phase+1)%3;show();}};
+ const playButton=root.querySelector('[data-motion=play]');
+ const stop=()=>{
+   clearInterval(timer);
+   playing=false;
+   root.classList.remove('is-playing');
+   playButton.textContent=reduce?'Avançar sem animação':'Assistir explicação';
+ };
+ function play(singleFrame){
+   playing=true;
+   root.classList.add('is-playing');
+   playButton.textContent='Pausar';
+   timer=setInterval(()=>{
+     if(singleFrame||phase===2){stop();return;}
+     phase++;
+     show();
+   },story?8000:4300);
+ }
+ root.onclick=e=>{
+   const b=e.target.closest('[data-motion]');
+   if(!b)return;
+   observer?.disconnect();
+   const action=b.dataset.motion;
+   const wasPlaying=playing;
+   stop();
+   if(action==='play'){
+     if(wasPlaying)return;
+     if(reduce){phase=(phase+1)%3;show();return;}
+     if(phase===2)phase=0;
+     show();
+     play(false);
+     return;
+   }
+   phase=action==='jump'?Number(b.dataset.index):action==='reset'?0:(phase+1)%3;
+   show();
+   if(story&&!reduce&&action!=='reset')play(true);
+ };
+ if(reduce)playButton.textContent='Avançar sem animação';
  show();
  root.disposeMotion=()=>{observer?.disconnect();stop();};
  if(!reduce&&root.closest('.step-content')){

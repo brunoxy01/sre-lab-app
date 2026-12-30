@@ -67,4 +67,8 @@ Adicionados exemplos animados de cliente e daemon, volume independente, Compose,
 
 ### Visualizar o histórico, os diffs e os jobs de GitHub Actions
 
-Novas cenas para revisão, branches, histórico, sincronização, reversão, testes e deploy. No Chrome, percorri os 303 quadros e comparei propriedades de animação em dois instantes. Todos mostraram variação e nenhum usou o diagrama genérico de três ícones.
+Novas cenas para revisão, branches, histórico, sincronização, reversão, testes e deploy. A verificação inicial de movimento reutilizou botões removidos pelo navegador e não confirmou a cobertura. O teste corrigido está documentado na entrada seguinte.
+
+### Reproduzir quadros selecionados e testar cada etapa ativa no Chrome
+
+O clique em um quadro anima apenas a seleção, preservando a opção de movimento reduzido. Corrigi a validação anterior. verify-movement.mjs consulta os botões atuais, confirma a etapa e o quadro ativos e compara propriedades visuais aos 100 e 1500 ms. Passaram 60 quadros de Linux, 51 de Docker, 72 de Git e 120 de OpenTelemetry. O teste exige Chrome, playwright-core e localhost:3000 ativo. A verificação separada de controles com movimento reduzido também passou nas três larguras.

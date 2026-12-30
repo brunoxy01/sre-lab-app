@@ -47,4 +47,4 @@
 .is-playing .storefront circle:last-of-type{animation:viz-breathe 2.5s infinite;transform-origin:center;transform-box:fill-box}
 
 .is-playing .motion-scene svg g[transform="translate(21 48)"]{animation:photo-light 3s ease-in-out infinite}
-@keyframes photo-light{0%,85%,100%{filter:none}92%{filter:brightness(1.7)}}
+@keyframes photo-light{0%,100%{filter:none;opacity:1}35%{filter:brightness(1.5);opacity:.68}55%{filter:brightness(1.05);opacity:1}}
