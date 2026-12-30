@@ -96,3 +96,7 @@ A etapa de inventário agora mostra as listas antes do build. A saúde da API e 
 ### Repetir as demonstrações da home e animar commits e deploy no GitHub
 
 O cartão de Git usa a marca GitHub da biblioteca Octicons e exibe atividade simulada. O playground mostra três commits, PR, revisão, testes, merge e publicação. As quatro demonstrações da home repetem enquanto visíveis, com pausa manual e movimento reduzido. Os controles do portal foram preservados.
+
+### Conter a órbita das badges e testar os ciclos da home
+
+A órbita rotativa excedia a largura móvel. Corrigido o recorte. verify-home.mjs verificou os quatro ciclos, pausa, retorno ao quadro inicial e ausência de rolagem horizontal em 390, 768 e 1280 px. Teste das 101 aulas também passou.
