@@ -18,7 +18,7 @@ const dockerEvidence=[
  ['Localize bean-byte:v1 em docker images. O ponto final inclui a raiz do projeto como contexto.','reference/cli/docker/buildx/build/'],
  ['Abra a porta 8080 em Ports, mantendo-a privada, e visualize o catálogo da cafeteria.','reference/cli/docker/container/run/'],
  ['Faça uma compra e encontre payment approved nos logs. Sem checkout, pode haver só a linha de inicialização.','reference/cli/docker/container/logs/'],
- ['O volume deve aparecer na inspeção. Ele não está montado na cafeteria deste exercício.','engine/storage/volumes/'],
+ ['No último comando, procure pedido-42. Os dois containers de teste saem automaticamente. O volume coffee-data permanece disponível e a cafeteria continua separada.','engine/storage/volumes/'],
  ['Veja coffee em execução no Compose. Se a porta estiver ocupada, confira se o container manual foi removido.','reference/cli/docker/compose/up/'],
  ['Confira status ok no endpoint e valide uma compra. Saúde HTTP não garante pagamento saudável.','reference/compose-file/services/'],
  ['Inspecione a imagem Node.js local após o pull. Não é necessário publicar sua imagem neste exercício.','reference/cli/docker/image/pull/'],

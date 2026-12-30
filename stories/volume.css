@@ -1,0 +1,17 @@
+/* A writes to a named volume, B reads the same file. */
+.vol-packet{opacity:0}
+.lesson-motion:is(.is-playing,.is-paused) .vol-packet{animation:volume-transfer 5s ease-in-out both}
+.lesson-motion:is(.is-playing,.is-paused)[data-phase="2"] .vol-packet{animation-direction:reverse}
+.lesson-motion:is(.is-playing,.is-paused)[data-phase="1"] :is(.vol-host,.vol-link){animation:remove-writer 5s ease-in-out both}
+.lesson-motion:is(.is-playing,.is-paused)[data-phase="1"] .vol-receipt{animation:file-saved 5s ease-in-out both}
+.lesson-motion:is(.is-playing,.is-paused)[data-phase="2"] .vol-host{animation:reader 2s ease-out both}
+.lesson-motion.is-paused .viz :is(.vol-host,.vol-link,.vol-receipt,.vol-packet){animation-play-state:paused}
+@keyframes volume-transfer{
+  0%,25%{opacity:0;transform:translateX(-78px)}
+  35%,57%{opacity:1}
+  65%,100%{opacity:0;transform:translateX(78px)}
+}
+@keyframes remove-writer{0%{opacity:.55}20%,78%{opacity:1}100%{opacity:.18;transform:translateY(-10px)}}
+@keyframes file-saved{0%,55%{opacity:0;transform:translateY(15px)}70%,100%{opacity:1;transform:none}}
+@keyframes reader{from{opacity:.2;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lesson-motion .viz g{animation:none!important}}

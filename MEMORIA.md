@@ -84,3 +84,7 @@ A animação de sinais mostra a contagem e o evento do pedido. Corrigidos o rese
 ### Pausar as cenas no instante atual e sincronizar a prática de destino
 
 Controles próximos à cena, pausa e retomada com tempo restante, preferência de movimento atualizada durante a sessão. Selecionar um destino abre a etapa correspondente com terminal e comandos alinhados. Separação dos comandos no roteiro de volume preparada para o exercício prático.
+
+### Comprovar persistência com dois containers na aula Volumes e dados
+
+A etapa 6 cria e inspeciona um volume, escreve um pedido com um container temporário e o lê com outro em modo somente leitura. Testado em Docker Desktop com volume temporário exclusivo e imagem node:24-alpine, saída pedido-42. Volume de teste removido. Simulador e comandos testados no Chrome em 390 e 1280 px. A loja continua separada do exercício.

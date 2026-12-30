@@ -19,17 +19,37 @@
      anim('rise',t(237,182,failed?'503 · timeout':i===7?'200 · saudável':'201 · aprovado',c,22),.8)+
      t(237,216,i===7?'Agora teste a compra':failed?'payment provider timeout':'payment approved',muted,17);
  }
+ function volume(p){
+   const volumeName=t(466,61,'coffee-data',good,21,'middle');
+   const storage=box(350,77,231,115,'#142920',good,14)+volumeName+
+     path('M365 96H565','#315046',1)+dot(366,87,3,good)+dot(377,87,3,good);
+   const container=(label,inside)=>box(19,77,230,115,'#112738',accent,14)+
+     t(134,61,label,accent,20,'middle')+path('M32 96H235','#325165',1)+dot(35,87,3,accent)+dot(46,87,3,accent)+
+     t(134,132,'/dados',ink,19,'middle')+t(134,166,inside,accent,17,'middle');
+   const receipt=box(371,110,188,67,'#234333',good,7)+t(465,138,'pedido-42',ink,20,'middle')+
+     t(465,162,'arquivo salvo',good,16,'middle');
+   if(!p)return t(300,37,'docker volume create',accent,20,'middle')+
+     anim('pop',box(31,66,238,135,'#142920',good,15)+t(150,109,'coffee-data',good,23,'middle')+
+       path('M56 126H244','#517663')+t(150,166,'Volume criado',ink,19,'middle'))+
+     anim('rise',t(306,97,'inspect',accent,20)+t(306,137,'Driver = local')+t(306,175,'Name = coffee-data'),.6)+
+     t(300,243,'Nenhum container conectado',muted,19,'middle');
+   const reader=p===2;
+   const sleeve=reader?container('Container B','cat → pedido-42'):container('Container A','echo pedido-42');
+   const arrow=reader?'M340 134H259l11 -10m-11 10 11 10':'M258 134H340l-11 -10m11 10-11 10';
+   return storage+'<g class="vol-host">'+sleeve+'</g>'+
+     '<g class="vol-link">'+path(arrow,reader?good:blue,3)+
+       t(300,117,reader?'lê':'salva',ink,16,'middle')+'</g>'+
+     '<g class="vol-receipt">'+receipt+'</g>'+
+     '<g class="vol-packet">'+box(284,152,32,24,ink,'none',3)+path('M290 159h19m-19 8h12','#20303c',2)+'</g>'+
+     t(300,234,reader?'B encontra o pedido que A gravou':'A é removido. O arquivo permanece.',ink,20,'middle');
+ }
  scenes.docker=(i,p)=>{
    if(i===0)return win(21,13,558,244,'docker version')+t(53,98,'Client',blue,22)+t(424,98,'Server',good,22)+
      flow('M117 118H468')+flow('M468 159H117',good)+anim('packet',box(271,103,58,29,blue)+t(300,124,'API','#07121a',16,'middle'))+
      t(300,223,['Docker CLI · comando local','Docker Engine · execução','Cliente e daemon conectados'][p],ink,20,'middle');
    if(i===1||i===2||i===3)return '';
    if(i===4)return terminal('docker logs coffee',['Node.js · porta 8080','stdout   /    POST /api/checkout','order_id   /    018c0d','status      /    201 · aprovado'],[0,1,2][p]);
-   if(i===5)return t(300,37,'Volume independente',ink,21,'middle')+
-     anim('pop',box(43,73,215,141,'#122533',blue)+t(150,126,'coffee',blue,23,'middle')+t(150,170,'container',muted,18,'middle'))+
-     path('M261 142h25m28 0h23',muted)+path('M290 132l20 20m0-20-20 20',bad,3)+
-     [0,1,2].map(j=>anim('rise',box(362,139-j*36,182,48,'#203731',good,22),j*.27)).join('')+
-     t(455,137,'coffee-data',ink,19,'middle')+t(300,249,['docker volume create','driver local','sem montagem na loja'][p],accent,17,'middle');
+   if(i===5)return volume(p);
    if(i===6||i===16){
      const down=i===16;
      return t(300,35,'compose.yaml',ink,23,'middle')+
