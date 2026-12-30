@@ -16,7 +16,7 @@
 .concept-node.lit {opacity:1;transform:scale(1)}
 .lit>circle:nth-child(2),.shell-walls {filter:drop-shadow(0 0 9px color-mix(in srgb,currentColor 32%,transparent))}
 .pulse-wire {stroke-dasharray:9 91;stroke-width:3;opacity:0}
-.is-playing .pulse-wire {animation:send-packet 2.1s linear infinite;opacity:1}
+:is(.is-playing,.is-paused) .pulse-wire {animation:send-packet 2.1s linear infinite;opacity:1}
 @keyframes send-packet {to{stroke-dashoffset:-200}}
 .shell-walls,.run-label,.build-label {opacity:0;transform:translateY(-28px)}
 .image-layers {opacity:.45;transform:translateY(8px)}
@@ -76,3 +76,7 @@
 
 .meter-fill{transition:transform 1s cubic-bezier(.2,.7,.25,1)}
 [data-phase="0"] .meter-1,.lesson-motion:not([data-phase="2"]) .meter-2{transform:scaleX(0)}
+
+.motion-controls button[hidden]{display:none}
+.step-content .motion-controls{margin:12px 0 20px;justify-content:center}
+@media(max-width:600px){.step-content .motion-controls button{font-size:12px;padding:10px 7px;min-height:44px}}

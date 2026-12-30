@@ -80,3 +80,7 @@ Revisão testada antes e depois. pwd usa o diretório do simulador e tail respei
 ### Distinguir traces, métricas e logs e corrigir rotas do Collector
 
 A animação de sinais mostra a contagem e o evento do pedido. Corrigidos o reset de timeout, propagação, exemplos YAML, scrape e destinos da aula 39. Verificados os 120 quadros e o fluxo de recuperação.
+
+### Pausar as cenas no instante atual e sincronizar a prática de destino
+
+Controles próximos à cena, pausa e retomada com tempo restante, preferência de movimento atualizada durante a sessão. Selecionar um destino abre a etapa correspondente com terminal e comandos alinhados. Separação dos comandos no roteiro de volume preparada para o exercício prático.

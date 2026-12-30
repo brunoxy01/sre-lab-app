@@ -209,7 +209,7 @@ function commandFrames(command,key,index){
  if(key==='otel'&&index===5)return [lines.slice(0,4),lines.slice(4,8),lines.slice(8)].map(group=>group.join('\n'));
  const groups={
   linux:{2:[1,2],4:[1,2],9:[1,1],19:[1,3]},
-  docker:{6:[2,3]},
+  docker:{5:[2,3],6:[2,3]},
   git:{1:[0,1],4:[0,1],6:[0,1],13:[0,1],17:[2,4],19:[0,1],21:[2,4]},
   otel:{3:[1,2]}
  };
@@ -230,7 +230,8 @@ window.mountLessonMotion=function(root,key,title,mode,name,lesson){
  root.disposeMotion?.();
  if(key==='docker'&&title.startsWith('Git:'))key='git';
  let phase=0,timer,playing=false,observer;
- const p=planFor(key,title),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const p=planFor(key,title),preference=matchMedia('(prefers-reduced-motion: reduce)');
+ let reduce=preference.matches;
  if(mode)destination(p,mode,name);
  else if(key==='otel'&&/separ|duplic|fan.out/i.test(title))p.route=/separ/i.test(title)?'split':'fanout';
  if(story){
@@ -264,49 +265,112 @@ window.mountLessonMotion=function(root,key,title,mode,name,lesson){
  root.querySelector('.motion-counter').textContent=`0${phase+1} / 03`;root.querySelector('.motion-caption').textContent=p.captions[phase];root.dataset.phase=phase;
  root.querySelectorAll('.concept-node').forEach((node,i)=>node.classList.toggle('lit',i<=phase));};
  const playButton=root.querySelector('[data-motion=play]');
- const stop=()=>{
-   clearInterval(timer);
+ const canvas=root.querySelector('.motion-scene');
+ if(story)canvas.after(root.querySelector('.motion-controls'));
+ const duration=story?8000:4300;
+ let remaining=duration,due=0,single=false,paused=false,disposed=false;
+ let frozen=[];
+ function label(){
+   playButton.textContent=reduce?'Avançar sem animação':playing?'Pausar':paused?'Continuar':'Assistir explicação';
+   root.querySelector('[data-motion=next]').hidden=reduce;
+ }
+ function stop(){
+   clearTimeout(timer);
+   playing=paused=false;
+   for(const animation of frozen)if(animation.playState==='paused')animation.play();
+   frozen=[];
+   root.classList.remove('is-playing','is-paused');
+   label();
+ }
+ function pause(){
+   if(!playing)return;
+   clearTimeout(timer);
+   remaining=Math.max(0,due-performance.now());
    playing=false;
-   root.classList.remove('is-playing');
-   playButton.textContent=reduce?'Avançar sem animação':'Assistir explicação';
- };
- function play(singleFrame){
-   playing=true;
-   root.classList.add('is-playing');
-   playButton.textContent='Pausar';
-   timer=setInterval(()=>{
-     if(singleFrame||phase===2){stop();return;}
+   paused=true;
+   frozen=root.getAnimations({subtree:true}).filter(a=>a.playState==='running');
+   frozen.forEach(a=>a.pause());
+   root.classList.replace('is-playing','is-paused');
+   label();
+ }
+ function schedule(){
+   due=performance.now()+remaining;
+   timer=setTimeout(()=>{
+     if(single||phase===2){stop();return;}
      phase++;
      show();
-   },story?8000:4300);
+     remaining=duration;
+     schedule();
+   },remaining);
  }
+ function play(singleFrame){
+   if(disposed||reduce)return;
+   if(!paused){
+     single=singleFrame;
+     remaining=duration;
+     root.classList.add('is-playing');
+   }else{
+     root.classList.replace('is-paused','is-playing');
+     frozen.forEach(a=>a.play());
+     frozen=[];
+   }
+   playing=true;
+   paused=false;
+   label();
+   schedule();
+ }
+ const cancelForTrace=e=>{
+   if(!e.target.closest('[data-span],[data-fault]'))return;
+   observer?.disconnect();
+   stop();
+ };
+ root.addEventListener('click',cancelForTrace,true);
  root.onclick=e=>{
    const b=e.target.closest('[data-motion]');
    if(!b)return;
    observer?.disconnect();
    const action=b.dataset.motion;
-   const wasPlaying=playing;
-   stop();
    if(action==='play'){
-     if(wasPlaying)return;
+     if(playing){pause();return;}
+     if(paused){play(single);return;}
      if(reduce){phase=(phase+1)%3;show();return;}
      if(phase===2)phase=0;
      show();
      play(false);
      return;
    }
+   stop();
    phase=action==='jump'?Number(b.dataset.index):action==='reset'?0:(phase+1)%3;
    show();
    if(story&&!reduce&&action!=='reset')play(true);
  };
- if(reduce)playButton.textContent='Avançar sem animação';
+ function updatePreference(){
+   reduce=preference.matches;
+   observer?.disconnect();
+   stop();
+   show();
+ }
+ const onVisibility=()=>{if(document.hidden)pause();};
+ document.addEventListener('visibilitychange',onVisibility);
+ preference.addEventListener('change',updatePreference);
+ label();
  show();
- root.disposeMotion=()=>{observer?.disconnect();stop();};
+ root.disposeMotion=()=>{
+   disposed=true;
+   observer?.disconnect();
+   root.removeEventListener('click',cancelForTrace,true);
+   document.removeEventListener('visibilitychange',onVisibility);
+   preference.removeEventListener('change',updatePreference);
+   stop();
+ };
  if(!reduce&&root.closest('.step-content')){
    observer=new IntersectionObserver(([entry])=>{
-    if(entry.isIntersecting&&entry.intersectionRatio>=.35)root.querySelector('[data-motion=play]').click();
+     if(!disposed&&!reduce&&!document.hidden&&entry.isIntersecting&&entry.intersectionRatio>=.35){
+       observer.disconnect();
+       if(!playing&&!paused)playButton.click();
+     }
    },{threshold:.35});
-   observer.observe(root);
+   observer.observe(canvas);
  }
  return root.disposeMotion;
 };
@@ -314,11 +378,6 @@ if(document.querySelector('#step-description')){
  const section=document.createElement('section');
  document.querySelector('#step-description').after(section);
  const previous=window.renderWorkbench;
- window.refreshDestination=(mode,name)=>{
-   const index=curriculum.otel.steps.findIndex(step=>step[2]==='node otel/lab.mjs '+mode);
-   const lesson=index<0?null:{index,course:'otel',command:curriculum.otel.steps[index][2]};
-   window.mountLessonMotion(section,'otel','',mode,name,lesson);
- };
  window.renderWorkbench=function(){
    previous?.();
    const [title,,command]=curriculum[moduleKey].steps[current];
@@ -326,7 +385,7 @@ if(document.querySelector('#step-description')){
    window.mountLessonMotion(section,moduleKey,title,mode,title.replace(/^(Enviar métricas ao |Investigar traces no |Exportar para )/,''),{index:current,command,course:moduleKey});
  };
  window.renderWorkbench();
- document.addEventListener('visibilitychange',()=>{if(document.hidden)section.disposeMotion?.();});
+
 }
 const gitHome=document.querySelector('#git-home-motion');
 if(gitHome)window.mountLessonMotion(gitHome,'git','deploy');

@@ -2,13 +2,13 @@
 .viz [class^=viz-]{transform-box:fill-box;transform-origin:center;animation-delay:var(--delay,0s)}
 .viz .viz-grow{transform-origin:left center}
 .viz .viz-travel path{stroke-dasharray:14 60;stroke-dashoffset:-26}
-.is-playing .viz .viz-travel path{animation:viz-flow 2.7s linear infinite}
-.is-playing .viz .viz-grow{animation:viz-grow 5s var(--delay) ease-in-out infinite backwards}
-.is-playing .viz .viz-rise{animation:viz-rise 5s var(--delay) ease-in-out infinite backwards}
-.is-playing .viz .viz-pop{animation:viz-pop 4s var(--delay) ease-in-out infinite backwards}
-.is-playing .viz .viz-sweep{animation:viz-sweep 4s var(--delay) ease-in-out infinite}
-.is-playing .viz .viz-packet{animation:viz-packet 4s var(--delay) ease-in-out infinite}
-.is-playing .viz .viz-breathe{animation:viz-breathe 2.2s var(--delay) ease-in-out infinite}
+:is(.is-playing,.is-paused) .viz .viz-travel path{animation:viz-flow 2.7s linear infinite}
+:is(.is-playing,.is-paused) .viz .viz-grow{animation:viz-grow 5s var(--delay) ease-in-out infinite backwards}
+:is(.is-playing,.is-paused) .viz .viz-rise{animation:viz-rise 5s var(--delay) ease-in-out infinite backwards}
+:is(.is-playing,.is-paused) .viz .viz-pop{animation:viz-pop 4s var(--delay) ease-in-out infinite backwards}
+:is(.is-playing,.is-paused) .viz .viz-sweep{animation:viz-sweep 4s var(--delay) ease-in-out infinite}
+:is(.is-playing,.is-paused) .viz .viz-packet{animation:viz-packet 4s var(--delay) ease-in-out infinite}
+:is(.is-playing,.is-paused) .viz .viz-breathe{animation:viz-breathe 2.2s var(--delay) ease-in-out infinite}
 @keyframes viz-flow{to{stroke-dashoffset:-174}}
 @keyframes viz-grow{0%{transform:scaleX(.02)}32%,92%{transform:scaleX(1)}100%{opacity:.2}}
 @keyframes viz-rise{0%,100%{opacity:.3;transform:translateY(5px)}14%,94%{opacity:1;transform:none}}
@@ -16,7 +16,7 @@
 @keyframes viz-sweep{0%,100%{transform:translateY(-42px)}50%{transform:translateY(42px)}}
 @keyframes viz-packet{0%{opacity:0;transform:translateX(-107px)}22%,77%{opacity:1}100%{opacity:0;transform:translateX(107px)}}
 @keyframes viz-breathe{50%{opacity:.45;transform:scale(.9)}}
-.lesson-motion.is-playing .motion-counter{border-bottom:2px solid var(--motion-color)}
+.lesson-motion:is(.is-playing,.is-paused) .motion-counter{border-bottom:2px solid var(--motion-color)}
 @media(prefers-reduced-motion:reduce){.lesson-motion .viz *{animation:none!important}}
 .span-tools{margin:16px 0 22px;padding:0 2px}
 .span-tools div{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
@@ -28,23 +28,23 @@
 .span-tools small{color:#afbeb8}
 .trace-map .span-fill{transform-box:fill-box;transform-origin:left}
 .trace-map .time-cursor,.trace-map .request-packet{opacity:0}
-:is(.is-playing .trace-map,.trace-replay) .request-packet{animation:request 5s ease-in-out both}
-:is(.is-playing .trace-map,.trace-replay) .span-fill{animation:duration 5s linear both}
-:is(.is-playing .trace-map,.trace-replay) .span-1{animation-delay:.36s;animation-duration:4.3s}
-:is(.is-playing .trace-map,.trace-replay) .span-2{animation-delay:.72s;animation-duration:3.6s}
-:is(.is-playing .trace-map,.trace-replay) .time-cursor{animation:elapsed 5s linear both}
+:is(:is(.is-playing,.is-paused) .trace-map,.trace-replay) .request-packet{animation:request 5s ease-in-out both}
+:is(:is(.is-playing,.is-paused) .trace-map,.trace-replay) .span-fill{animation:duration 5s linear both}
+:is(:is(.is-playing,.is-paused) .trace-map,.trace-replay) .span-1{animation-delay:.36s;animation-duration:4.3s}
+:is(:is(.is-playing,.is-paused) .trace-map,.trace-replay) .span-2{animation-delay:.72s;animation-duration:3.6s}
+:is(:is(.is-playing,.is-paused) .trace-map,.trace-replay) .time-cursor{animation:elapsed 5s linear both}
 @keyframes request{0%,100%{opacity:0;transform:none}8%,92%{opacity:1;transform:translateX(90px)}18%,82%{opacity:1;transform:translateX(289px)}24%,75%{opacity:1;transform:translateX(360px)}}
 @keyframes duration{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
 @keyframes elapsed{0%{opacity:0}5%,95%{opacity:.8}100%{opacity:0;transform:translateX(347px)}}
 @media(max-width:550px){.span-tools button{font-size:13px;padding:9px 8px}}
 
-.is-playing .meter-fill{animation:viz-grow 5s both;transform-box:fill-box;transform-origin:left}
-.is-playing[data-phase="0"] :is(.meter-1,.meter-2),.is-playing[data-phase="1"] .meter-2{animation:none}
-.is-playing .tree-stage path,.is-playing[data-phase="1"] .file-stage path,.is-playing[data-phase="2"] .result-stage path{stroke-dasharray:230;animation:draw-tree 4s ease-in-out infinite}
+:is(.is-playing,.is-paused) .meter-fill{animation:viz-grow 5s both;transform-box:fill-box;transform-origin:left}
+:is(.is-playing,.is-paused)[data-phase="0"] :is(.meter-1,.meter-2),:is(.is-playing,.is-paused)[data-phase="1"] .meter-2{animation:none}
+:is(.is-playing,.is-paused) .tree-stage path,:is(.is-playing,.is-paused)[data-phase="1"] .file-stage path,:is(.is-playing,.is-paused)[data-phase="2"] .result-stage path{stroke-dasharray:230;animation:draw-tree 4s ease-in-out infinite}
 @keyframes draw-tree{0%{stroke-dashoffset:230}55%,100%{stroke-dashoffset:0}}
 
-.is-playing[data-phase="0"] .recipe-layer.layer-0,.is-playing[data-phase="1"] .recipe-layer.layer-2,.is-playing[data-phase="2"] .recipe-layer.layer-1{animation:viz-rise 3s infinite}
-.is-playing .storefront circle:last-of-type{animation:viz-breathe 2.5s infinite;transform-origin:center;transform-box:fill-box}
+:is(.is-playing,.is-paused)[data-phase="0"] .recipe-layer.layer-0,:is(.is-playing,.is-paused)[data-phase="1"] .recipe-layer.layer-2,:is(.is-playing,.is-paused)[data-phase="2"] .recipe-layer.layer-1{animation:viz-rise 3s infinite}
+:is(.is-playing,.is-paused) .storefront circle:last-of-type{animation:viz-breathe 2.5s infinite;transform-origin:center;transform-box:fill-box}
 
-.is-playing .motion-scene svg g[transform="translate(21 48)"]{animation:photo-light 3s ease-in-out infinite}
+:is(.is-playing,.is-paused) .motion-scene svg g[transform="translate(21 48)"]{animation:photo-light 3s ease-in-out infinite}
 @keyframes photo-light{0%,100%{filter:none;opacity:1}35%{filter:brightness(1.5);opacity:.68}55%{filter:brightness(1.05);opacity:1}}

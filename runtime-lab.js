@@ -28,21 +28,25 @@
     } else {
       section.innerHTML+=`<h3>Da cafeteria ao seu backend</h3>
         <p>O terminal desta página simula os comandos. Para gerar dados reais, abra o projeto no GitHub e execute o comando abaixo na raiz do Codespace. Se a cafeteria da aula de Docker ainda estiver rodando, use <code>docker compose down</code> antes.</p>
-        <label>Destino do Collector <select>${Object.entries(modes).map(([k,[name]])=>`<option value="${k}">${name}</option>`).join('')}</select></label>
+        <label>Ir para a prática do destino <select>${Object.entries(modes).map(([k,[name]])=>`<option value="${k}">${name}</option>`).join('')}</select></label>
         <div class="route-info"></div>${link('https://codespaces.new/'+repo,'Abrir projeto no Codespaces')}`;
       const select=section.querySelector('select');
       const mode=curriculum.otel.steps[current][2].match(/node otel\/lab.mjs (\w+)/)?.[1] || 'debug';
-      select.value=mode;
+      if(!curriculum.otel.steps[current][2].startsWith('node otel/lab.mjs ')){
+        select.add(new Option('Escolha uma aula de envio','',true,true),0);
+        select.options[0].disabled=true;
+      }else select.value=mode;
       function show(){
-        const key=select.value;
+        const key=select.value||mode;
         const [name,verify,secrets]=modes[key];
         section.querySelector('.route-info').innerHTML=`<p>${secrets?'Configure em GitHub → Settings → Codespaces → Secrets e reinicie o ambiente. Use apenas dados fictícios. Pode haver cobrança por ingestão. <strong>'+secrets+'</strong>. Nunca cole credenciais no editor do site.':'Este destino roda dentro do ambiente e dispensa credenciais externas.'}</p>
         <pre>node otel/lab.mjs ${key}</pre><p>Abra a porta privada 8080 em Ports. Faça uma compra e simule uma falha. Aguarde alguns segundos para o envio dos lotes. ${verify}</p>
         <details><summary>Arquivos e encerramento</summary><p>Veja coffee/telemetry.mjs e otel/${key}.yaml no projeto. Para encerrar os serviços, execute o comando abaixo e pare o Codespace no GitHub.</p><pre>node otel/lab.mjs down</pre></details>`;
       }
       select.onchange=()=>{
-        show();
-        window.refreshDestination?.(select.value,modes[select.value][0]);
+        const index=curriculum.otel.steps.findIndex(step=>step[2]==='node otel/lab.mjs '+select.value);
+        if(index<0)return;
+        document.querySelector('#step-list [data-step="'+index+'"]').click();
         document.querySelector('.lesson-motion').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
       };
       show();
