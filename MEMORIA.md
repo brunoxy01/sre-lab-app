@@ -76,3 +76,7 @@ O clique em um quadro anima apenas a seleção, preservando a opção de movimen
 ### Corrigir navegação Linux e visualização do histórico Git
 
 Revisão testada antes e depois. pwd usa o diretório do simulador e tail respeita a contagem. As cenas de Git distinguem criar branch, registrar alterações, enviar e reverter. Verificados 132 quadros de Linux e Git.
+
+### Distinguir traces, métricas e logs e corrigir rotas do Collector
+
+A animação de sinais mostra a contagem e o evento do pedido. Corrigidos o reset de timeout, propagação, exemplos YAML, scrape e destinos da aula 39. Verificados os 120 quadros e o fluxo de recuperação.

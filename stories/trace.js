@@ -1,16 +1,16 @@
 (() => {
- const {box,t,dot,path,ink,muted,accent,blue,good,bad}=window.lessonStage;
+ const {box,t,dot,path,anim,win,ink,muted,accent,blue,good,bad}=window.lessonStage;
  const services=['Loja','Checkout','Pagamento'];
  const operations=['POST /order','POST /checkout','payment.charge'];
  const ids=['a1','b2','c3'];
- const traceLessons=[0,2,3,4,6,7,19,20,31,34];
+ const traceLessons=[0,3,4,6,7,20,31,34];
  window.traceExplorer=function(root,index,reduce){
    if(!traceLessons.includes(index))return null;
    const board=root.querySelector('.motion-scene');
    board.insertAdjacentHTML('afterend',`<div class="span-tools"><div role="group" aria-label="Resultado da compra"><button data-fault="0">Compra aprovada</button><button data-fault="1">Simular timeout</button></div>
     <div role="group" aria-label="Inspecionar span">${services.map((s,i)=>`<button data-span="${i}">${s}</button>`).join('')}</div><p aria-live="polite"></p><small>Exemplo didático de três serviços · tempos simulados e IDs abreviados</small></div>`);
    const tools=board.nextElementSibling;
-   let phase=0,focus=0,override=null,fault=false;
+   let phase=0,focus=0,fault=false,inspect=false;
    function paint(){
      const total=fault?1080:200, color=fault?bad:good;
      const times=[total,total-40,total-80],start=[0,20,40],trace=fault?'9fd2':'74ac';
@@ -45,13 +45,26 @@
          ${t(x+width/2,y+3,times[i]+' ms','#081419',17,'middle')}
        </g>`;
      }).join('');
+     const metric=index===0&&phase===1&&!inspect;
+     const event=(index===0&&phase===2||index===7&&phase===0||index===31&&phase===1)&&!inspect;
+     const eventView=event?win(18,10,564,249,'Log · coffee-checkout')+
+         anim('rise',t(48,89,fault?'10:17:54   ERROR   pagamento':'10:17:52   INFO    pagamento',color,20))+
+         anim('rise',t(48,129,fault?'payment provider timeout':'payment approved',ink,22),.35)+
+         anim('grow',box(45,154,270,44,'#163a44',blue),.65)+
+         t(65,183,'trace_id = '+trace,blue,20)+t(354,183,'span_id = c3',accent,19)+
+         t(48,234,'O mesmo trace ID liga o log à compra.',muted,18):
+       metric?win(18,10,564,249,'Métrica · tentativas de compra')+
+         t(54,98,'Antes',muted)+t(54,158,'Depois',ink)+
+         box(167,75,224,31,'#40575c')+anim('grow',box(167,135,252,31,good))+
+         t(410,98,'8',muted,23)+t(435,158,'9',good,23)+
+         t(54,220,fault?'A tentativa com erro também conta.':'Uma tentativa aprovada soma 1.',ink,20):'';
      board.innerHTML=`<svg class="viz trace-map" viewBox="0 0 600 269" fill="none">
-      ${link+nodes}
+      ${eventView||`${link+nodes}
       ${propagation?t(300,99,'traceparent · mesmo trace, novo span',ink,19,'middle'):t(23,100,'Trace  '+trace,ink,19)+t(215,100,'0 ms',muted,16)+t(565,100,total+' ms',muted,16,'end')}
       ${[0,1,2,3,4].map(i=>path('M'+(216+i*86.75)+' 111v144','#273438',1)).join('')}
       ${bars}
       <g class="time-cursor" visibility="${propagation?'hidden':'visible'}">${path('M216 112v141',ink,1)+dot(216,111,3,ink)}</g>
-     </svg>`;
+     `}</svg>`;
      const status=fault?'erro propagado':'sucesso';
      const parent=tab===0?'raiz do trace':'pai '+ids[tab-1];
      const message=[
@@ -65,21 +78,23 @@
        4:['A loja envia o contexto do span a1 no traceparent.','O checkout recebe o ID do trace e cria b2 com a1 como pai.','O pagamento recebe b2 como pai e cria c3 no mesmo trace.'],
        34:['Compare os perfis de duração pelos botões acima.','O Jaeger recebe os spans. Logs e métricas ficam no debug do Collector.','Localize payment.charge e compare sua duração com a requisição inteira.']
      }[index];
-     tools.querySelector('p').innerHTML=`<strong>${operations[tab]} · ${times[tab]} ms · ${status}</strong><code>trace ${trace} / span ${ids[tab]} / ${parent}</code>${message} ${note?.[phase]||''}`;
-     tools.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.hasAttribute('data-span')?Number(b.dataset.span)===tab:Number(b.dataset.fault)===Number(fault)));
+     tools.querySelector('p').innerHTML=eventView?`<strong>${event?'Log do pagamento':'Contador de pedidos'}</strong>${event?'O evento pertence ao span c3 do trace '+trace+'. Selecione Pagamento para consultar a duração.':'O contador reúne compras de vários clientes e cresce a cada tentativa. Selecione um serviço para voltar ao trace.'}`:`<strong>${operations[tab]} · ${times[tab]} ms · ${status}</strong><code>trace ${trace} / span ${ids[tab]} / ${parent}</code>${message} ${note?.[phase]||''}`;
+     tools.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.hasAttribute('data-span')?!eventView&&Number(b.dataset.span)===tab:Number(b.dataset.fault)===Number(fault)));
    }
    function interact(e){
      const b=e.target.closest('[data-span],[data-fault]');if(!b)return;
      if(root.classList.contains('is-playing'))root.querySelector('[data-motion=play]').click();
-     if(b.hasAttribute('data-span'))focus=Number(b.dataset.span);
-     else {override=fault=Boolean(Number(b.dataset.fault));focus=2;}
+     inspect=b.hasAttribute('data-span');
+     if(inspect)focus=Number(b.dataset.span);
+     else {fault=Boolean(Number(b.dataset.fault));focus=2;}
      paint();
      if(!reduce)board.querySelector('svg').classList.add('trace-replay');
    }
    board.onclick=tools.onclick=interact;
    return n=>{
      phase=n;
-     fault=override??(index===6||([7,31].includes(index)&&n<2)||index===34&&n===2);
+     inspect=false;
+     fault=(index===6||([7,31].includes(index)&&n<2)||index===34&&n===2);
      focus=({0:[0,1,2],3:[2,2,2],6:[2,0,2],7:[2,1,0],31:[2,2,0],34:[0,1,2]})[index]?.[n]??n;
      paint();
    };
