@@ -88,3 +88,7 @@ Controles próximos à cena, pausa e retomada com tempo restante, preferência d
 ### Comprovar persistência com dois containers na aula Volumes e dados
 
 A etapa 6 cria e inspeciona um volume, escreve um pedido com um container temporário e o lê com outro em modo somente leitura. Testado em Docker Desktop com volume temporário exclusivo e imagem node:24-alpine, saída pedido-42. Volume de teste removido. Simulador e comandos testados no Chrome em 390 e 1280 px. A loja continua separada do exercício.
+
+### Alinhar as cenas do Docker ao inventário, à saúde da loja e ao encerramento
+
+A etapa de inventário agora mostra as listas antes do build. A saúde da API e o pagamento são verificados separadamente, e o encerramento mostra a remoção da rede e a liberação da porta. verify-volumes.mjs testa os comandos, o visual e o desbloqueio da pergunta em desktop e celular. Confirmados os 303 quadros com verify-movement.mjs e os controles em três larguras.
