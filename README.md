@@ -165,3 +165,11 @@ Troque debug pelo nome do destino. Cada troca recria os serviços do projeto sre
 | fanout | Traces e logs nos dois destinos e métricas em Prometheus |
 
 Para split e fanout configure os segredos dos dois serviços. Encerre com `node otel/lab.mjs down` e pare o Codespace. Para testar o SDK sem conta externa, use `npm ci --prefix coffee` e `node verify-otel.mjs`. Para regenerar os YAML a partir do editor, execute `npm ci` e `node otel/models.mjs`.
+
+## Animações da home
+
+A prévia de GitHub em `/?demo=git` usa commits e eventos fictícios. As quatro demonstrações repetem a sequência enquanto estão em tela. Com redução de movimento ativa, o visitante pode iniciar a animação manualmente.
+
+O ícone mark-github-24 em assets/github.svg vem de [GitHub Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-24.svg). Consulte a [licença MIT](assets/github-LICENSE.txt).
+
+Com Chrome, playwright-core e o localhost na porta 3000, execute `node verify-home.mjs` para verificar os ciclos e a pausa, ou `node verify-movement.mjs` para verificar os quadros das aulas.

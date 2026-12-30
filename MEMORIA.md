@@ -92,3 +92,7 @@ A etapa 6 cria e inspeciona um volume, escreve um pedido com um container tempor
 ### Alinhar as cenas do Docker ao inventário, à saúde da loja e ao encerramento
 
 A etapa de inventário agora mostra as listas antes do build. A saúde da API e o pagamento são verificados separadamente, e o encerramento mostra a remoção da rede e a liberação da porta. verify-volumes.mjs testa os comandos, o visual e o desbloqueio da pergunta em desktop e celular. Confirmados os 303 quadros com verify-movement.mjs e os controles em três larguras.
+
+### Repetir as demonstrações da home e animar commits e deploy no GitHub
+
+O cartão de Git usa a marca GitHub da biblioteca Octicons e exibe atividade simulada. O playground mostra três commits, PR, revisão, testes, merge e publicação. As quatro demonstrações da home repetem enquanto visíveis, com pausa manual e movimento reduzido. Os controles do portal foram preservados.

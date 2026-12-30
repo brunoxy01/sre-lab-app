@@ -264,6 +264,10 @@ window.mountLessonMotion=function(root,key,title,mode,name,lesson){
  }
  root.querySelector('.motion-counter').textContent=`0${phase+1} / 03`;root.querySelector('.motion-caption').textContent=p.captions[phase];root.dataset.phase=phase;
  root.querySelectorAll('.concept-node').forEach((node,i)=>node.classList.toggle('lit',i<=phase));};
+ if(root.closest('#demo-docker')){
+   root.setHomePhase=n=>{phase=n;show();};
+   root.querySelector('.motion-caption').setAttribute('aria-live','off');
+ }
  const playButton=root.querySelector('[data-motion=play]');
  const canvas=root.querySelector('.motion-scene');
  if(story)canvas.after(root.querySelector('.motion-controls'));
@@ -387,8 +391,6 @@ if(document.querySelector('#step-description')){
  window.renderWorkbench();
 
 }
-const gitHome=document.querySelector('#git-home-motion');
-if(gitHome)window.mountLessonMotion(gitHome,'git','deploy');
 const dockerHome=document.querySelector('#demo-docker .course-stage');
 if(dockerHome){
  const intro=document.createElement('section');
