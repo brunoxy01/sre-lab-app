@@ -72,3 +72,7 @@ Novas cenas para revisão, branches, histórico, sincronização, reversão, tes
 ### Reproduzir quadros selecionados e testar cada etapa ativa no Chrome
 
 O clique em um quadro anima apenas a seleção, preservando a opção de movimento reduzido. Corrigi a validação anterior. verify-movement.mjs consulta os botões atuais, confirma a etapa e o quadro ativos e compara propriedades visuais aos 100 e 1500 ms. Passaram 60 quadros de Linux, 51 de Docker, 72 de Git e 120 de OpenTelemetry. O teste exige Chrome, playwright-core e localhost:3000 ativo. A verificação separada de controles com movimento reduzido também passou nas três larguras.
+
+### Corrigir navegação Linux e visualização do histórico Git
+
+Revisão testada antes e depois. pwd usa o diretório do simulador e tail respeita a contagem. As cenas de Git distinguem criar branch, registrar alterações, enviar e reverter. Verificados 132 quadros de Linux e Git.
